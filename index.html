@@ -1301,6 +1301,7 @@ a.lp-row:hover .ra{transform:translateX(3px);color:var(--teal);}
 #section-upload .ed-card .ed-d{font-size:12px;color:var(--ink-soft);text-align:left;margin:0;}
 #section-upload .ed-card .ed-n{text-align:left;margin:0;}
 .edm-ov{position:fixed;inset:0;z-index:1500;display:none;align-items:flex-start;justify-content:center;padding:4vh 20px;background:rgba(6,12,14,.72);overflow-y:auto;}
+.edm-ov.wide .edm-win{max-width:1240px;}
 .edm-ov.on{display:flex;animation:viewin .25s var(--ease) both;}
 .edm-win{width:100%;max-width:880px;background:var(--bg0);border:1px solid var(--line2);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:flex;flex-direction:column;max-height:92vh;overflow:hidden;position:relative;}
 .edm-win::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--keyline);z-index:2;}
@@ -1334,6 +1335,58 @@ body.edm-lock{overflow:hidden;}
   .edm-head{padding-top:calc(14px + env(safe-area-inset-top));}
   .edm-body{padding-bottom:calc(30px + env(safe-area-inset-bottom));}
 }
+/* ══ ORG CHART ══ */
+.oc-sub{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none;color:var(--gray);margin-left:8px;font-weight:400;}
+.oc-panel .panel-b{padding:0;}
+.oc-scroll{overflow:hidden;padding:22px 16px 18px;}
+.oc-wrap{display:flex;flex-direction:column;align-items:center;gap:30px;width:max-content;transform-origin:0 0;}
+.oc-tree,.oc-tree ul{display:flex;justify-content:center;list-style:none;padding:0;margin:0;}
+.oc-tree ul{padding-top:26px;position:relative;}
+.oc-tree li{list-style:none;position:relative;padding:26px 10px 0;text-align:center;}
+.oc-tree li::before,.oc-tree li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:26px;border-top:2px solid var(--line2);}
+.oc-tree li::after{right:auto;left:50%;border-left:2px solid var(--line2);}
+.oc-tree li:only-child::before,.oc-tree li:only-child::after{display:none;}
+.oc-tree li:only-child{padding-top:0;}
+.oc-tree li:first-child::before,.oc-tree li:last-child::after{border:0 none;}
+.oc-tree li:last-child::before{border-right:2px solid var(--line2);}
+.oc-tree>li{padding-top:0;}
+.oc-tree>li::before,.oc-tree>li::after{display:none;}
+.oc-tree ul::before{content:'';position:absolute;top:0;left:50%;height:26px;border-left:2px solid var(--line2);}
+.oc-card{display:inline-flex;align-items:center;gap:10px;background:var(--bg1);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;min-width:170px;text-align:left;box-shadow:var(--card-sh);transition:border-color .15s,box-shadow .15s,opacity .15s;}
+.oc-card:hover{border-color:rgba(37,186,196,.5);}
+.oc-card.ed{cursor:grab;}
+.oc-card.over{border-color:var(--teal);box-shadow:0 0 0 3px rgba(37,186,196,.25);}
+.oc-av{border-radius:50%;object-fit:cover;flex:none;background:var(--bg2);}
+.oc-av.ini{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--teal);background:rgba(37,186,196,.1);}
+.oc-txt{min-width:0;flex:1;}
+.oc-n{font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;}
+.oc-r{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;margin-top:2px;}
+.oc-btn{width:28px;height:28px;flex:none;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.oc-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.oc-btn:hover{color:var(--teal);border-color:var(--teal);}
+.oc-empty{padding:34px;text-align:center;font-size:13px;color:var(--ink-soft);}
+.oc-dropbar{margin:14px 0 4px;border:2px dashed var(--line2);border-radius:12px;padding:11px 14px;text-align:center;font-size:12.5px;color:var(--gray);transition:all .15s;}
+.oc-dropbar.armed{border-color:rgba(37,186,196,.4);color:var(--ink-soft);}
+.oc-dropbar.over{border-color:var(--teal);background:rgba(37,186,196,.08);color:var(--teal);font-weight:600;}
+.oc-stack{display:inline-flex;flex-direction:column;gap:8px;padding:10px;border:1px dashed var(--line2);border-radius:14px;background:rgba(255,255,255,.015);}
+.oc-stack .oc-card{min-width:200px;}
+.oc-lone{display:flex;flex-wrap:wrap;gap:10px;}
+.oc-outline{padding:16px 14px 18px;}
+.oc-o-item{position:relative;}
+.oc-o-item>.oc-card{display:flex;width:100%;min-width:0;margin-bottom:8px;}
+.oc-o-kids{margin-left:16px;padding-left:14px;border-left:2px solid var(--line2);}
+.oc-o-kids>.oc-o-item::before{content:'';position:absolute;left:-14px;top:24px;width:12px;border-top:2px solid var(--line2);}
+.oc-outline .oc-n,.oc-outline .oc-r{white-space:normal;}
+.oc-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:18px 2px 10px;}
+.oc-opts{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}
+.oc-opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;color:var(--ink);font-family:var(--sans);}
+.oc-opt:hover{border-color:var(--teal);}
+.oc-opt.cur{border-color:var(--teal);background:rgba(37,186,196,.08);}
+.oc-opt b{display:block;font-size:13px;}
+.oc-opt span{display:block;font-size:11px;color:var(--ink-soft);margin-top:1px;}
+.oc-opt.top{flex-direction:column;align-items:flex-start;gap:0;}
+.edm-body .oc-scroll{max-height:none;border:1px solid var(--line);border-radius:14px;background:var(--bg1);}
+@media(max-width:760px){ .oc-sub{display:block;margin:4px 0 0;} .oc-card{min-width:140px;} }
 .hub-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(24px);z-index:1700;
   background:var(--bg3);border:1px solid rgba(37,186,196,.5);color:var(--ink);padding:13px 22px;border-radius:30px;
   font-size:13.5px;font-weight:600;box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 28px rgba(37,186,196,.15);
@@ -1511,6 +1564,13 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
 </div>
 
 
+<div class="hol-ov" id="orgPickOv" style="z-index:1600;" onclick="if(event.target===this)orgPickClose()">
+  <div class="hol-card" style="max-width:460px;">
+    <div class="hol-h"><span id="orgPickT">Who do they report to?</span><button class="hol-x" onclick="orgPickClose()">&times;</button></div>
+    <input type="text" class="bp-note-in" id="orgPickQ" placeholder="Search names, roles, teams" oninput="orgPickRender()" style="margin:12px 0;">
+    <div class="oc-opts" id="orgPickList"></div>
+  </div>
+</div>
 <div class="edm-ov" id="edModal" onclick="if(event.target===this)edClose()" aria-hidden="true">
   <div class="edm-win" role="dialog" aria-modal="true" aria-labelledby="edMTitle">
     <div class="edm-head">
@@ -1632,6 +1692,12 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
           <div class="flash" id="flashBanner" style="display:none;"><div class="fi">&#9889;</div><div class="ft" id="flashText"></div></div>
           <div id="annItems"><div class="ann-empty">Nothing posted yet &mdash; announcements from the Hub Editor land here.</div></div>
         </div>
+      </div>
+
+      <div class="lead">&#129517; Our team</div>
+      <div class="panel oc-panel">
+        <div class="panel-h">Org chart <span class="oc-sub">Who reports to whom &middot; updates live from Partners Roster</span></div>
+        <div class="panel-b" id="homeOrg"><div class="oc-empty">Loading the team&hellip;</div></div>
       </div>
 
       <div class="lead">&#129517; Jump into a department</div>
@@ -1775,6 +1841,9 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
         <div class="ed-menu">
           <button class="ed-card" id="edm-train" onclick="edOpen('train')">
             <div class="ed-ic">&#127891;</div><div class="ed-n">Trainings</div><div class="ed-d">Add or remove links in the training library</div>
+          </button>
+          <button class="ed-card" id="edm-org" onclick="edOpen('org')">
+            <div class="ed-ic">&#129517;</div><div class="ed-n">Org Chart</div><div class="ed-d">Set who reports to whom on the Home page chart</div>
           </button>
           <button class="ed-card" id="edm-team" onclick="edOpen('team')">
             <div class="ed-ic">&#128101;</div><div class="ed-n">Team &amp; Access</div><div class="ed-d">See who's registered and control who sees gated tabs</div>
@@ -1991,6 +2060,13 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
         </div>
 
         <!-- TEAM & ACCESS -->
+        <div class="ed-panel" id="ed-org">
+          <div class="ed-where"><button class="wgo bk" onclick="edMenuTop()">&larr; All cards</button><span class="wl">Shows on</span><span class="wp">Home &rarr; Our team</span><button class="wgo" onclick="showSection('home')">See it live &rarr;</button></div>
+          <div class="ed-guide" style="margin-bottom:14px;"><span class="gi">&#129517;</span><div><b>Drag a person onto someone</b> to make them report to that person, or tap the chart button on any card to pick from a list. Everyone here comes live from Partners Roster, and changes save instantly in both places.</div></div>
+          <div id="orgEdTree"></div>
+          <div class="oc-dropbar" id="orgDropBar" ondragover="orgBarOver(event,true)" ondragleave="orgBarOver(event,false)" ondrop="orgBarDrop(event)">Drag a card here to take it off the chart</div>
+          <div id="orgEdLone"></div>
+        </div>
         <div class="ed-panel" id="ed-team">
           <div class="ed-where"><button class="wgo bk" onclick="edMenuTop()">&larr; All cards</button><span class="wl">Shows on</span><span class="wp">Sign-in access &middot; gated tabs like Recruiting Resources</span></div>
           <div class="uc-card">
@@ -2485,7 +2561,7 @@ function empListen(){
       id=String(r.employeeId||k);
       var e={id:id, name:String(r.fullName||'').trim(), photo:r.photoUrl||null, email:String(r.email||'').toLowerCase(),
              role:r.role||'', team:r.team||'', branch:r.branch||'', phone:r.phone||'', nmls:r.nmls||'',
-             birthday:(r.personal&&r.personal.birthday)||''};
+             birthday:(r.personal&&r.personal.birthday)||'', reportsTo:String(r.reportsTo||''), key:k};
       if(!e.name) continue;
       list.push(e); byId[id]=e;
     }
@@ -2504,6 +2580,9 @@ function empChanged(){
   if(typeof peopleRender==='function') peopleRender();
   if(typeof renderBday==='function') renderBday();
   if(typeof renderAnns==='function') renderAnns();
+  if(typeof orgHomeRender==='function') orgHomeRender();
+  if(typeof orgEdRender==='function') orgEdRender();
+  if(typeof orgPickRender==='function') orgPickRender();
   if(typeof pmaTry==='function') pmaTry();
   if(typeof empLegacyResolve==='function') empLegacyResolve();
 }
@@ -2904,6 +2983,7 @@ function hideLogin(){var l=document.getElementById('login');l.classList.add('hid
 // routing
 function showSection(name){
   if(typeof edClose==='function') edClose();
+  if(name==='home'&&typeof orgFitAll==='function') setTimeout(orgFitAll,60);
   if(typeof sectionAllowed==='function' && !sectionAllowed(name)) return;
   var views=document.querySelectorAll('.view');
   views.forEach(function(v){v.classList.remove('active');});
@@ -3515,6 +3595,7 @@ function edOpen(name){
     document.getElementById('edMIc').innerHTML=q('.ed-ic');
     document.getElementById('edMTitle').innerHTML=q('.ed-n');
     document.getElementById('edMSub').innerHTML=q('.ed-d');
+    m.classList.toggle('wide', name==='org');
     m.classList.add('on'); m.setAttribute('aria-hidden','false');
     document.body.classList.add('edm-lock');
     var b=document.getElementById('edMBody'); if(b) b.scrollTop=0;
@@ -3527,7 +3608,8 @@ function edOpen(name){
   if(name==='board') edListBoard();
   if(name==='tip') edTipOpen();
   if(name==='wow') wowEdOpen();
-  ['pulse','anns','gtc','pie','train','team','spot','board','tip','wow'].forEach(function(t){
+  if(name==='org') setTimeout(orgEdRender,30);
+  ['pulse','anns','gtc','pie','train','team','spot','board','tip','wow','org'].forEach(function(t){
     var p=document.getElementById('ed-'+t); if(p) p.classList.toggle('active', t===name);
     var m=document.getElementById('edm-'+t); if(m) m.classList.toggle('active', t===name);
   });
@@ -5923,6 +6005,152 @@ function lpHolidays(){
 if(typeof loDatalist==='function') loDatalist();
 if(typeof peopleRender==='function') peopleRender();
 
+/* ============ ORG CHART ============
+   Same data as Partners Roster: each employee's reportsTo (an employeeId) on the
+   employees node in the Hype Desk Realtime Database. Edits here and in the roster
+   app write the same field, so both always match. */
+var ORG={drag:null, homeCentered:false, pick:null};
+function orgModel(){
+  var L=(EMP&&EMP.list)||[], byId={}, kids={}, i, e, m;
+  for(i=0;i<L.length;i++) byId[L[i].id]=L[i];
+  for(i=0;i<L.length;i++){ e=L[i]; m=e.reportsTo; if(m&&byId[m]&&m!==e.id) (kids[m]=kids[m]||[]).push(e); }
+  var by=function(a,b){ return a.name.localeCompare(b.name); };
+  Object.keys(kids).forEach(function(k){ kids[k].sort(by); });
+  var roots=L.filter(function(e){ return !e.reportsTo||!byId[e.reportsTo]||e.reportsTo===e.id; });
+  return {byId:byId, kids:kids, trees:roots.filter(function(e){ return kids[e.id]; }).sort(by), lone:roots.filter(function(e){ return !kids[e.id]; }).sort(by)};
+}
+function orgDesc(M,id){ var out={}, st=(M.kids[id]||[]).slice(), c; while(st.length){ c=st.pop(); if(out[c.id]) continue; out[c.id]=1; (M.kids[c.id]||[]).forEach(function(k){ st.push(k); }); } return out; }
+function orgAv(e,sz){
+  var ini=e.name.split(/\s+/).map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase();
+  return e.photo?'<img class="oc-av" style="width:'+sz+'px;height:'+sz+'px;" src="'+escH(e.photo)+'" alt="" loading="lazy">':'<span class="oc-av ini" style="width:'+sz+'px;height:'+sz+'px;">'+escH(ini)+'</span>';
+}
+function orgCard(e,edit){
+  var dnd=edit?' draggable="true" ondragstart="orgDragStart(event,\''+escH(e.id)+'\')" ondragend="orgDragEnd()" ondragover="orgDragOver(event,\''+escH(e.id)+'\')" ondragleave="orgDragLeave(event)" ondrop="orgDrop(event,\''+escH(e.id)+'\')"':'';
+  return '<div class="oc-card'+(edit?' ed':'')+'" data-id="'+escH(e.id)+'"'+dnd+'>'
+    +orgAv(e,34)
+    +'<div class="oc-txt"><div class="oc-n">'+escH(e.name)+'</div>'+(e.role?'<div class="oc-r">'+escH(e.role)+'</div>':'')+'</div>'
+    +(edit?'<button class="oc-btn" title="Set who they report to" onclick="event.stopPropagation();orgPickOpen(\''+escH(e.id)+'\')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></button>':'')
+    +'</div>';
+}
+/* compact layout: people with no reports of their own are stacked in a column under their
+   manager instead of spread in a row, so the chart stays narrow enough to read when fitted */
+function orgNode(M,e,edit){
+  var cs=M.kids[e.id], h='<li>'+orgCard(e,edit);
+  if(cs&&cs.length){
+    var leaves=cs.filter(function(c){ return !M.kids[c.id]; }), branches=cs.filter(function(c){ return M.kids[c.id]; });
+    h+='<ul>';
+    if(leaves.length>=2){
+      h+='<li><div class="oc-stack">'+leaves.map(function(c){ return orgCard(c,edit); }).join('')+'</div></li>';
+    } else if(leaves.length===1){ h+='<li>'+orgCard(leaves[0],edit)+'</li>'; }
+    branches.forEach(function(c){ h+=orgNode(M,c,edit); });
+    h+='</ul>';
+  }
+  return h+'</li>';
+}
+/* phones: an indented outline instead of a wide tree, so it fits at full size */
+function orgOutlineHtml(M,edit){
+  var h='<div class="oc-outline">';
+  function walk(e){
+    var cs=M.kids[e.id]||[], out='<div class="oc-o-item">'+orgCard(e,edit);
+    if(cs.length){ out+='<div class="oc-o-kids">'+cs.map(walk).join('')+'</div>'; }
+    return out+'</div>';
+  }
+  M.trees.forEach(function(r){ h+=walk(r); });
+  return h+'</div>';
+}
+function orgNarrow(box){ return (box&&box.clientWidth?box.clientWidth:window.innerWidth)<640; }
+function orgTreesHtml(M,edit){
+  var h='<div class="oc-wrap">';
+  M.trees.forEach(function(r){ h+='<ul class="oc-tree">'+orgNode(M,r,edit)+'</ul>'; });
+  return h+'</div>';
+}
+/* scale the whole chart down to fit its box, no scrolling; never scales up past full size */
+function orgFit(box){
+  if(!box) return;
+  var inner=box.querySelector('.oc-wrap'); if(!inner) return;
+  inner.style.transform='none'; inner.style.marginLeft='0';
+  var cs=window.getComputedStyle(box);
+  var avail=box.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+  var w=inner.scrollWidth, h=inner.offsetHeight;
+  if(!w||!avail) return;
+  var sc=Math.min(1, avail/w);
+  inner.style.transform='scale('+sc+')';
+  inner.style.marginLeft=Math.max(0,(avail-w*sc)/2)+'px';
+  box.style.height=(h*sc+parseFloat(cs.paddingTop||0)+parseFloat(cs.paddingBottom||0))+'px';
+}
+function orgFitAll(){ document.querySelectorAll('.oc-scroll').forEach(orgFit); }
+var ORG_FIT_T=null;
+window.addEventListener('resize',function(){ if(ORG_FIT_T) clearTimeout(ORG_FIT_T); ORG_FIT_T=setTimeout(function(){ var hb=document.getElementById('homeOrg'); if(hb&&ORG.homeMode&&((orgNarrow(hb)?'o':'t')!==ORG.homeMode)) orgHomeRender(); orgFitAll(); },120); });
+/* ---- Home: view only ---- */
+function orgHomeRender(){
+  var box=document.getElementById('homeOrg'); if(!box) return;
+  if(typeof EMP==='undefined'||EMP.err){ box.innerHTML='<div class="oc-empty">Couldn\u2019t load the team list right now.</div>'; return; }
+  if(!EMP.ready){ box.innerHTML='<div class="oc-empty">Loading the team\u2026</div>'; return; }
+  var M=orgModel();
+  if(!M.trees.length){ box.innerHTML='<div class="oc-empty">The org chart is being set up. Check back soon.</div>'; return; }
+  if(orgNarrow(box)){ box.innerHTML=orgOutlineHtml(M,false); ORG.homeMode='o'; return; }
+  ORG.homeMode='t';
+  box.innerHTML='<div class="oc-scroll" id="homeOrgScroll">'+orgTreesHtml(M,false)+'</div>';
+  var sc=document.getElementById('homeOrgScroll');
+  orgFit(sc); requestAnimationFrame(function(){ orgFit(sc); });
+}
+/* ---- Settings: editable ---- */
+function orgEdRender(){
+  var box=document.getElementById('orgEdTree'), lone=document.getElementById('orgEdLone'); if(!box) return;
+  if(EMP.err){ box.innerHTML='<div class="ed-empty">Couldn\u2019t load the team list, try again.</div>'; if(lone) lone.innerHTML=''; return; }
+  if(!EMP.ready){ box.innerHTML='<div class="ed-empty">Loading the team\u2026</div>'; return; }
+  var M=orgModel();
+  box.innerHTML=!M.trees.length?'':(orgNarrow(box)?orgOutlineHtml(M,true):'<div class="oc-scroll">'+orgTreesHtml(M,true)+'</div>');
+  if(!M.trees.length) box.innerHTML='<div class="ed-empty">No one is on the chart yet. Drag someone from the list below onto another person to start.</div>';
+  var sc=box.querySelector('.oc-scroll');
+  if(sc){ orgFit(sc); requestAnimationFrame(function(){ orgFit(sc); }); }
+  if(lone){
+    lone.innerHTML=M.lone.length
+      ?'<div class="oc-lbl">Not on the chart yet ('+M.lone.length+') \u00B7 drag onto a person, or use their button</div><div class="oc-lone">'+M.lone.map(function(e){ return orgCard(e,true); }).join('')+'</div>'
+      :'';
+  }
+}
+function orgSet(id,mgr){
+  var M=orgModel(), e=M.byId[id];
+  if(!e||!HYPE.db) return;
+  if(mgr===id){ hubToast('Someone can\u2019t report to themselves.'); return; }
+  if(mgr&&orgDesc(M,id)[mgr]){ hubToast('That would create a loop in the chart.'); return; }
+  HYPE.db.ref('employees/'+(e.key||e.id)+'/reportsTo').set(mgr||'').then(function(){
+    var m=mgr?M.byId[mgr]:null;
+    hubToast(m?(e.name+' now reports to '+m.name+'.'):(e.name+' is off the chart.'));
+  }).catch(function(err){ hubToast('Couldn\u2019t save ('+(err&&err.code||'error')+').'); });
+}
+function orgDragStart(ev,id){ ORG.drag=id; try{ ev.dataTransfer.setData('text/plain',id); ev.dataTransfer.effectAllowed='move'; }catch(x){} var bar=document.getElementById('orgDropBar'); if(bar) bar.classList.add('armed'); }
+function orgDragEnd(){ ORG.drag=null; document.querySelectorAll('.oc-card.over').forEach(function(c){ c.classList.remove('over'); }); var bar=document.getElementById('orgDropBar'); if(bar) bar.classList.remove('armed','over'); }
+function orgDragOver(ev,id){ if(ORG.drag&&ORG.drag!==id){ ev.preventDefault(); ev.currentTarget.classList.add('over'); } }
+function orgDragLeave(ev){ ev.currentTarget.classList.remove('over'); }
+function orgDrop(ev,id){ ev.preventDefault(); var d=ORG.drag; orgDragEnd(); if(d) orgSet(d,id); }
+function orgBarOver(ev,on){ if(!ORG.drag) return; ev.preventDefault(); var b=document.getElementById('orgDropBar'); if(b) b.classList.toggle('over',!!on); }
+function orgBarDrop(ev){ ev.preventDefault(); var d=ORG.drag; orgDragEnd(); if(d) orgSet(d,''); }
+/* "reports to" picker (works on phones too) */
+function orgPickOpen(id){
+  var M=orgModel(), e=M.byId[id]; if(!e) return;
+  ORG.pick=id;
+  var t=document.getElementById('orgPickT'); if(t) t.textContent='Who does '+e.name+' report to?';
+  var q=document.getElementById('orgPickQ'); if(q) q.value='';
+  orgPickRender();
+  var o=document.getElementById('orgPickOv'); if(o) o.classList.add('on');
+}
+function orgPickRender(){
+  var box=document.getElementById('orgPickList'); if(!box||!ORG.pick) return;
+  var M=orgModel(), me=M.byId[ORG.pick], desc=orgDesc(M,ORG.pick);
+  var q=((document.getElementById('orgPickQ')||{}).value||'').trim().toLowerCase();
+  var h='<button class="oc-opt top'+(!me.reportsTo?' cur':'')+'" onclick="orgPickSet(\'\')"><b>No one</b><span>Top of a chart, or take them off it</span></button>';
+  EMP.list.forEach(function(x){
+    if(x.id===ORG.pick||desc[x.id]) return;
+    if(q&&(x.name+' '+x.role+' '+x.team).toLowerCase().indexOf(q)<0) return;
+    h+='<button class="oc-opt'+(me.reportsTo===x.id?' cur':'')+'" onclick="orgPickSet(\''+escH(x.id)+'\')">'+orgAv(x,28)+'<div><b>'+escH(x.name)+'</b><span>'+escH([x.role,x.team].filter(Boolean).join(' \u00B7 '))+'</span></div></button>';
+  });
+  box.innerHTML=h;
+}
+function orgPickSet(mgr){ var id=ORG.pick; orgPickClose(); if(id) orgSet(id,mgr); }
+function orgPickClose(){ ORG.pick=null; var o=document.getElementById('orgPickOv'); if(o) o.classList.remove('on'); }
+
 /* ============ BEHIND THE WOW ============
    Nominations are emailed to the address set in Settings (via FormSubmit). A backup
    copy is logged to Firestore 'wow' for admins, shown only inside Settings. Options, recipient, and published spotlights: hub/wow shard.
@@ -6076,12 +6304,17 @@ function wowSend(fields, subject){
   var body={_subject:subject, _template:'table', _captcha:'false'}, k;
   for(k in fields){ if(fields.hasOwnProperty(k)) body[k]=fields[k]; }
   var cc=wowEmails(W.cc); if(cc.length) body._cc=cc.join(',');
+  /* BCC copies go out at the same time as the main email, not after it, so each
+     BCC address gets its own activation email even while the To inbox is still unactivated */
+  var bccJobs=wowEmails(W.bcc).map(function(addr){
+    var b2={}, x; for(x in body){ if(body.hasOwnProperty(x)&&x!=='_cc') b2[x]=body[x]; }
+    return wowPost(addr, b2).then(function(){ return {to:addr, ok:true}; }, function(e){ return {to:addr, ok:false, code:e&&e.code}; });
+  });
+  var bccAll=Promise.all(bccJobs);
   return wowPost(to, body).then(function(main){
-    var bcc=wowEmails(W.bcc), jobs=bcc.map(function(addr){
-      var b2={}, x; for(x in body){ if(body.hasOwnProperty(x)&&x!=='_cc') b2[x]=body[x]; }
-      return wowPost(addr, b2).then(function(){ return {to:addr, ok:true}; }, function(e){ return {to:addr, ok:false, code:e&&e.code}; });
-    });
-    return Promise.all(jobs).then(function(r){ main.bcc=r; return main; });
+    return bccAll.then(function(r){ main.bcc=r; return main; });
+  }, function(err){
+    return bccAll.then(function(r){ err.bcc=r; throw err; });
   });
 }
 function wowTest(){
@@ -6097,7 +6330,10 @@ function wowTest(){
         : '\u2705 Test sent to everyone. Check the inboxes.');
     })
     .catch(function(e){
-      if(e&&e.code==='needs-activation') edStatus('wowToStatus','Almost there: open '+(e.to||'the To inbox')+', click Activate in the FormSubmit email, then send another test.');
+      if(e&&e.code==='needs-activation'){
+        var pb=(e.bcc||[]).filter(function(x){ return !x.ok; }).map(function(x){ return x.to; });
+        edStatus('wowToStatus','Activation emails sent. Open '+(e.to||'the To inbox')+(pb.length?' and '+pb.join(', '):'')+', click Activate in each FormSubmit email (check spam and quarantine), then send another test.');
+      }
       else edStatus('wowToStatus','The test didn\u2019t go through'+(e&&e.message?' ('+e.message+')':'')+'. Check the address and try again.');
     });
 }
