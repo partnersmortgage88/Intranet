@@ -1139,6 +1139,7 @@ span.cc-lo-av.ini{display:inline-flex;align-items:center;justify-content:center;
 .bp-note-in:focus{border-color:rgba(37,186,196,.55);box-shadow:0 0 0 3px rgba(37,186,196,.12);}
 .bp-note-in::placeholder{color:var(--gray);}
 .bp-count{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gray);text-align:right;margin-top:5px;}
+.bp-downh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);}
 .bp-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);}
 .bp-row:last-child{border-bottom:0;}
 .bp-row .im{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg2);}
@@ -2098,7 +2099,7 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
           <div class="ed-where"><button class="wgo bk" onclick="edMenuTop()">&larr; All cards</button><span class="wl">Shows on</span><span class="wp">Good Times Crew &rarr; The Board</span><button class="wgo" onclick="showSection('celebrations');gtcTab('board')">See it live &rarr;</button></div>
           <div class="uc-card">
             <h3>&#128204; Pin something to the board</h3>
-            <div class="uc-sub">A photo, a note, or both. Pins hang for 30 days, then quietly come down on their own.</div>
+            <div class="uc-sub">A photo, a note, or both. Pins stay up until you remove them, unless you choose an auto-remove date.</div>
             <div class="bp-drop" id="bpDrop" onclick="document.getElementById('bpPhoto').click()"
                  ondragover="bpDrag(event,true)" ondragleave="bpDrag(event,false)" ondrop="bpDropFile(event)">
               <input type="file" id="bpPhoto" accept="image/*" style="display:none;" onchange="bpPhotoPicked(this)">
@@ -2111,6 +2112,7 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
               <button class="bp-x" id="bpClear" style="display:none;" onclick="event.stopPropagation();bpClearPhoto()" title="Remove photo">&times;</button>
             </div>
             <textarea class="bp-note-in" id="bpNote" rows="2" maxlength="240" oninput="bpCount()" placeholder="Optional note &mdash; e.g. Lender Fair 2026. Tiffany brought the good snacks."></textarea>
+            <div class="uc-f" style="margin-top:10px;"><label>Stays on the board</label><select class="bp-note-in" id="bpDays" style="margin-top:0;"><option value="0" selected>Until I take it down</option><option value="30">30 days, then auto-remove</option><option value="90">90 days, then auto-remove</option></select></div>
             <div class="bp-count" id="bpCountEl">0 / 240</div>
             <div class="uc-actions"><button class="uc-save" onclick="edPinBoard()">&#128204; Pin to the board</button><span class="uc-status" id="bpStatus"></span></div>
           </div>
@@ -2215,7 +2217,6 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
     <div class="vhero-eyebrow">&#127881; Good Times Crew</div>
     <h1 class="vhero-title">The good <em style="font-style:italic;color:var(--gold);">times</em>.</h1>
     <p class="vhero-sub">This month's challenge, the Partner in Excellence, and team birthdays.</p>
-    <span class="vhero-chip" id="gtcChip">Good Times Crew</span>
   </div>
   <div class="vbody">
     <div class="subtabs">
@@ -5729,16 +5730,15 @@ function boardInit(){
   try{
     DB.collection('board').onSnapshot(function(qs){
       BOARD=[];
-      qs.forEach(function(doc){ var d=doc.data()||{}; BOARD.push({id:doc.id, img:d.img||null, note:d.note||'', at:d.at||0}); });
+      qs.forEach(function(doc){ var d=doc.data()||{}; BOARD.push({id:doc.id, img:d.img||null, note:d.note||'', at:d.at||0, keep:!!d.keep||!d.days, days:d.days||0}); });
       BOARD.sort(function(a,b){ return b.at-a.at; });
       renderBoard(); edListBoard();
     }, function(err){ console.warn('board feed', err); });
   }catch(e){ console.warn('board init', e); }
 }
-function boardLive(){
-  var cut=Date.now()-BOARD_TTL;
-  return BOARD.filter(function(p){ return p.at>cut && (p.img||p.note); });
-}
+function boardExpired(p){ return !p.keep && p.days>0 && (Date.now()-p.at) > p.days*86400000; }
+function boardLive(){ return BOARD.filter(function(p){ return (p.img||p.note) && !boardExpired(p); }); }
+function boardDown(){ return BOARD.filter(function(p){ return (p.img||p.note) && boardExpired(p); }); }
 function bhash(str){ var h=0,i; for(i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))>>>0; } return h; }
 function renderBoard(){
   var el=document.getElementById('corkBoard'); if(!el) return;
@@ -5823,28 +5823,46 @@ function edPinBoard(){
   var note=(document.getElementById('bpNote')||{value:''}).value.trim();
   if(!BP_PENDING&&!note){ edStatus('bpStatus','Add a photo or a note first.'); return; }
   if(!DB){ edStatus('bpStatus','Cloud is offline \u2014 the board needs Firestore.'); return; }
+  var dv=(document.getElementById('bpDays')||{value:'0'}).value;
   var pin={ img:BP_PENDING||null, note:note, at:Date.now() };
+  if(dv==='0') pin.keep=true; else pin.days=parseInt(dv,10)||30;
   DB.collection('board').add(pin).then(function(){
     bpClearPhoto();
     var n=document.getElementById('bpNote'); if(n) n.value='';
     bpCount();
-    hubToast('\uD83D\uDCCC Pinned \u2014 it\u2019s on the board for 30 days.');
+    hubToast(pin.keep?'\uD83D\uDCCC Pinned. It stays up until you take it down.':'\uD83D\uDCCC Pinned for '+pin.days+' days.');
   }).catch(function(e){ edStatus('bpStatus','Could not pin: '+e.message); });
 }
 function edListBoard(){
   var box=document.getElementById('bpList'); if(!box) return;
-  var pins=boardLive(), h='', i, pn, left;
-  if(!pins.length){ box.innerHTML='<div class="uc-sub" style="padding:10px 0;">Nothing on the board right now.</div>'; return; }
-  for(i=0;i<pins.length;i++){
-    pn=pins[i];
-    left=Math.max(0, Math.ceil((pn.at+BOARD_TTL-Date.now())/86400000));
-    h+='<div class="bp-row">'
+  var pins=boardLive(), down=boardDown(), h='', i, pn, left;
+  var row=function(pn, live){
+    var tag;
+    if(!live) tag='Expired '+new Date(pn.at+pn.days*86400000).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    else if(pn.keep) tag='Stays up';
+    else { left=Math.max(0, Math.ceil((pn.at+pn.days*86400000-Date.now())/86400000)); tag=left+'d left'; }
+    return '<div class="bp-row">'
       +(pn.img?'<img class="im" src="'+pn.img+'" alt="">':'<span class="im" style="display:flex;align-items:center;justify-content:center;">\uD83D\uDCDD</span>')
       +'<span class="nt">'+(pn.note?escH(pn.note):'<i>Photo only</i>')+'</span>'
-      +'<span class="dl">'+left+'d left</span>'
+      +'<span class="dl">'+tag+'</span>'
+      +(live
+        ?(pn.keep?'':'<button class="rm" onclick="edKeepBoard(\''+pn.id+'\')">Keep up</button>')
+        :'<button class="rm" onclick="edRestoreBoard(\''+pn.id+'\',true)">Put back up</button>')
       +'<button class="rm" onclick="edDelBoard(\''+pn.id+'\')">Remove</button></div>';
+  };
+  if(!pins.length) h+='<div class="uc-sub" style="padding:10px 0;">Nothing on the board right now.</div>';
+  for(i=0;i<pins.length;i++) h+=row(pins[i],true);
+  if(down.length){
+    h+='<div class="bp-downh"><span>Taken down automatically ('+down.length+')</span><button class="eu-mini" onclick="edRestoreAllBoard()">Put them all back up</button></div>';
+    for(i=0;i<down.length;i++) h+=row(down[i],false);
   }
   box.innerHTML=h;
+}
+function edKeepBoard(id){ if(DB) DB.collection('board').doc(id).set({keep:true},{merge:true}).then(function(){ hubToast('That pin now stays up until you take it down.'); }); }
+function edRestoreBoard(id, quiet){ if(DB) DB.collection('board').doc(id).set({keep:true},{merge:true}).then(function(){ if(quiet) hubToast('Back on the board, and it will stay up.'); }); }
+function edRestoreAllBoard(){
+  var d=boardDown(); d.forEach(function(p){ edRestoreBoard(p.id,false); });
+  hubToast('\u2705 '+d.length+' pins are back on the board and will stay up.');
 }
 function edDelBoard(id){
   if(!DB) return;
