@@ -1630,7 +1630,7 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
     <div id="orgInfoMgrW"><label class="oc-fl" for="orgInfoMgr">Reports to</label>
     <select class="bp-note-in" id="orgInfoMgr"></select></div>
     <label class="oc-fl" for="orgInfoTitle">Title</label>
-    <input type="text" class="bp-note-in" id="orgInfoTitle" placeholder="Their title">
+    <textarea class="bp-note-in" id="orgInfoTitle" rows="2" style="min-height:0;" placeholder="Their title (press Return for a second line)"></textarea>
     <label class="oc-fl" for="orgInfoPhone">Phone</label>
     <input type="text" class="bp-note-in" id="orgInfoPhone" placeholder="Phone number">
     <label class="oc-fl" for="orgInfoEmail">Email</label>
@@ -6107,14 +6107,26 @@ var ORG_SEED={
     {n:'Business Support', p:['Joel Morgan','Janine Thomas']}
   ],
   mgr:{'JoAnn Lockard':'Kendra Tetz'},
-  title:{'Dan Trinidad':'Partners Mortgage Owner','Leif Boyd':'President','Jason Malmstrom':'Director of Sales','Matt Perez':'National Director of Production','Peter Schwartz':'EVP of Business Development','Rachael Gaines':'Director of Onboarding','Leif Potter':'Originator/ Transition Loan Officer','Kendra Tetz':'Processing Manager','JoAnn Lockard':'Director of Closing Operations/ Closing Specialist','Joel Morgan':'Information Technology','Janine Thomas':'Office Administrator'},
+  title:{'Dan Trinidad':'Chief Executive Officer','Leif Boyd':'President','Jason Malmstrom':'Director of Sales','Matt Perez':'Director of Production','Peter Schwartz':'EVP of Business Development','Rachael Gaines':'Director of Onboarding','Leif Potter':'Transition Loan Manager\nMortgage Advisor','Kendra Tetz':'Processing Manager','JoAnn Lockard':'Director of Closing Operations/ Closing Specialist','Joel Morgan':'Information Technology','Janine Thomas':'Office Administrator'},
   phone:{'Dan Trinidad':'916-847-4946','Leif Boyd':'916-270-9088','Jason Malmstrom':'218-348-5225','Matt Perez':'949-202-9181','Peter Schwartz':'916-770-0053','Rachael Gaines':'916-801-2686','Leif Potter':'714-401-5678','Kendra Tetz':'916-232-5597 x800','JoAnn Lockard':'916-549-8083','Joel Morgan':'503-705-8405','Janine Thomas':'916-342-5296'},
   email:{'Dan Trinidad':'dant@partnersmortgage.com','Leif Boyd':'leifb@partnersmortgage.com','Jason Malmstrom':'jmalmstrom@partnersmortgage.com','Matt Perez':'mattperez@partnersmortgage.com','Peter Schwartz':'Peter@partnersmortgage.com','Rachael Gaines':'rgaines@partnersmortgage.com','Leif Potter':'leifp@partnersmortgage.com','Kendra Tetz':'ktetz@partnersmortgage.com','JoAnn Lockard':'JoAnn@partnersmortgage.com','Joel Morgan':'jmorgan@partnersmortgage.com','Janine Thomas':'janinet@partnersmortgage.com'}
 };
+/* JoAnn's Dec 2026 title edits; applied once to a chart already saved in Settings */
+var ORG_REV=2, ORG_REV_TITLES=['Dan Trinidad','Matt Perez','Leif Potter'];
+function orgRevFix(h){
+  if(!h||(h.rev||0)>=ORG_REV||typeof EMP==='undefined'||!EMP.ready) return;
+  if(!h.title||typeof h.title!=='object') h.title={};
+  ORG_REV_TITLES.forEach(function(n){
+    var e=empByName(n), id=e?e.id:null;
+    if(!id) (h.extra||[]).forEach(function(x){ if(empKey(x.name)===empKey(n)) id=x.id; });
+    if(id) h.title[id]=ORG_SEED.title[n];
+  });
+  h.rev=ORG_REV;
+}
 function orgCfg(){
   var h=HUB.org;
-  if(h&&h.set&&h.v===2) return h;
-  var c={set:0, v:2, top:[], groups:[], mgr:{}, title:{}, phone:{}, email:{}, extra:[]}, idOf={};
+  if(h&&h.set&&h.v===2){ orgRevFix(h); return h; }
+  var c={set:0, v:2, rev:ORG_REV, top:[], groups:[], mgr:{}, title:{}, phone:{}, email:{}, extra:[]}, idOf={};
   var res=function(n){
     if(idOf[n]) return idOf[n];
     var e=(typeof empByName==='function')?empByName(n):null, id;
@@ -6181,7 +6193,7 @@ function orgChartHtml(M,edit){
     M.top.forEach(function(p,i){
       var c2=[p.phone,p.email].filter(Boolean).map(escH).join(' · ');
       if(i) h+='<div class="og-v"></div>';
-      h+='<div class="og-tc"'+click(p)+'>'+(edit?pen:'')+'<div class="og-tc1"><b>'+escH(p.name)+'</b>'+(p.role?' <span>· '+escH(p.role)+'</span>':'')+'</div>'+(c2?'<div class="og-tc2">'+c2+'</div>':'')+'</div>';
+      h+='<div class="og-tc"'+click(p)+'>'+(edit?pen:'')+'<div class="og-tc1"><b>'+escH(p.name)+'</b>'+(p.role?' <span>· '+escH(p.role).replace(/\n/g,' ')+'</span>':'')+'</div>'+(c2?'<div class="og-tc2">'+c2+'</div>':'')+'</div>';
     });
     h+='</div>';
   }
@@ -6196,7 +6208,7 @@ function orgChartHtml(M,edit){
         var p=s.p;
         if(s.d) h+='<div class="og-link"></div>';
         h+='<div class="og-pc'+(s.d?' sub':'')+'"'+click(p)+'>'+(edit?pen:'')+'<div class="og-pn">'+escH(p.name)+'</div>'
-          +(p.role?'<div class="og-pt">'+escH(p.role)+'</div>':'')
+          +(p.role?'<div class="og-pt">'+escH(p.role).replace(/\n/g,'<br>')+'</div>':'')
           +(p.phone?'<div class="og-pd">'+escH(p.phone)+'</div>':'')
           +(p.email?'<div class="og-pd">'+escH(p.email)+'</div>':'')+'</div>';
       });
@@ -6306,7 +6318,7 @@ function orgInfoSave(){
   var m=pl==='top'?'':g('orgInfoMgr');
   if(m) c.mgr[id]=m; else delete c.mgr[id];
   var put=function(f,v,roster){ if(v&&v!==roster) c[f][id]=v; else delete c[f][id]; };
-  put('title',g('orgInfoTitle'),p.rosterRole);
+  put('title',g('orgInfoTitle').replace(/\n{2,}/g,'\n'),p.rosterRole);
   put('phone',g('orgInfoPhone'),p.rosterPhone);
   put('email',g('orgInfoEmail'),p.rosterEmail);
   orgInfoClose(); orgSave(); hubToast('Saved '+p.name+'.');
