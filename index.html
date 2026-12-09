@@ -1378,6 +1378,56 @@ body.edm-lock{overflow:hidden;}
 .oc-o-kids{margin-left:16px;padding-left:14px;border-left:2px solid var(--line2);}
 .oc-o-kids>.oc-o-item::before{content:'';position:absolute;left:-14px;top:24px;width:12px;border-top:2px solid var(--line2);}
 .oc-outline .oc-n,.oc-outline .oc-r{white-space:normal;}
+.oc-print{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-soft);background:transparent;border:1px solid var(--line2);border-radius:20px;padding:7px 14px;cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap;}
+.oc-print svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.oc-print:hover{color:var(--teal);border-color:var(--teal);}
+.oc-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;}
+.oc-tools .oc-print.pri{color:var(--teal);border-color:rgba(37,186,196,.5);}
+.oc-fl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin:14px 0 0;}
+.oc-fl+.bp-note-in{margin-top:6px;}
+textarea.bp-note-in{resize:vertical;min-height:70px;font-family:var(--sans);}
+.oc-ifoot{display:flex;gap:10px;align-items:center;margin-top:18px;}
+.oc-ifoot .uc-save{margin:0;width:auto;flex:none;padding-left:28px;padding-right:28px;}
+.oc-rm{margin-left:auto;white-space:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;color:#ff8a8a;background:transparent;border:1px solid rgba(255,138,138,.35);border-radius:20px;padding:8px 14px;cursor:pointer;}
+.oc-rm:hover{background:rgba(255,138,138,.08);}
+.og{padding:24px 22px 26px;}
+.og-top{display:flex;flex-direction:column;align-items:center;}
+.og-tc{position:relative;background:linear-gradient(180deg,#17474c,#0f3135);border:1px solid rgba(37,186,196,.32);border-radius:12px;padding:11px 26px 12px;text-align:center;color:#fff;min-width:320px;box-shadow:var(--card-sh);}
+.og-tc1 b{font-size:15px;font-weight:800;}
+.og-tc1 span{font-size:12px;font-weight:600;color:#cfe8ea;}
+.og-tc2{font-size:12px;color:#b6d5d8;margin-top:4px;}
+.og-v{width:2px;height:16px;background:var(--line2);margin:0 auto;}
+.og-groups{position:relative;display:grid;gap:14px;}
+.og-rail{position:absolute;top:0;height:2px;background:var(--line2);}
+.og-col{position:relative;min-width:0;}
+.og-drop{padding-top:16px;}
+.og-drop::before{content:'';position:absolute;top:0;left:50%;width:2px;height:16px;margin-left:-1px;background:var(--line2);}
+.og-gh{background:linear-gradient(135deg,#0f7d86,#15a0aa);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-align:center;border-radius:10px;padding:10px 12px;min-height:56px;display:flex;align-items:center;justify-content:center;line-height:1.35;}
+.og-list{display:flex;flex-direction:column;padding-top:16px;}
+.og-pc{position:relative;background:var(--bg1);border:1px solid var(--line2);border-radius:12px;padding:14px 15px 15px;margin-top:12px;min-width:0;box-shadow:var(--card-sh);transition:border-color .2s;}
+.og-list>.og-pc:first-child{margin-top:0;}
+.og-pc.sub{margin-top:0;background:rgba(37,186,196,.07);}
+.og-link{width:2px;height:16px;background:var(--line2);margin:0 auto;}
+.og-pn{font-size:14.5px;font-weight:800;line-height:1.25;}
+.og-pt{font-size:12px;font-weight:700;color:var(--teal);margin-top:3px;line-height:1.3;}
+.og-pd{font-size:12px;color:var(--ink-soft);margin-top:3px;overflow-wrap:anywhere;}
+.og-none{font-size:12px;color:var(--gray);text-align:center;padding:14px 8px;border:1px dashed var(--line2);border-radius:12px;}
+.og-ed .og-pc,.og-ed .og-tc{cursor:pointer;}
+.og-ed .og-pc:hover,.og-ed .og-tc:hover{border-color:var(--teal);}
+.og-pen{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft);opacity:.55;}
+.og-tc .og-pen{color:#cfe8ea;}
+.og-pen svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.og-ed .og-pc:hover .og-pen,.og-ed .og-tc:hover .og-pen{opacity:1;color:var(--teal);}
+.og-ed .og-pc .og-pn,.og-ed .og-pc .og-pt{padding-right:22px;}
+.og-edwrap{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.015);}
+.og-secrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.og-secrow .bp-note-in{margin:0;flex:1;min-width:0;}
+.og-seccount{font-family:var(--mono);font-size:11px;color:var(--gray);min-width:22px;text-align:center;}
+.og-secrow .oc-btn[disabled]{opacity:.3;cursor:default;}
+.og-mv{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--ink-soft);}
+.og-mv span{margin-right:auto;}
+@media(max-width:1100px){ .og-groups{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} .og-rail,.og-drop::before{display:none;} .og-drop{padding-top:0;} }
+@media(max-width:640px){ .og{padding:18px 14px 20px;} .og-groups{grid-template-columns:1fr !important;gap:18px;} .og-tc{min-width:0;width:100%;padding:11px 14px 12px;} }
 .oc-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:18px 2px 10px;}
 .oc-opts{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;}
 .oc-opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;color:var(--ink);font-family:var(--sans);}
@@ -1572,6 +1622,23 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
     <div class="oc-opts" id="orgPickList"></div>
   </div>
 </div>
+<div class="hol-ov" id="orgInfoOv" style="z-index:1600;" onclick="if(event.target===this)orgInfoClose()">
+  <div class="hol-card" style="max-width:480px;">
+    <div class="hol-h"><span id="orgInfoT">Edit</span><button class="hol-x" onclick="orgInfoClose()">&times;</button></div>
+    <label class="oc-fl" for="orgInfoPlace">Section</label>
+    <select class="bp-note-in" id="orgInfoPlace" onchange="orgInfoMgrFill('')"></select>
+    <div id="orgInfoMgrW"><label class="oc-fl" for="orgInfoMgr">Reports to</label>
+    <select class="bp-note-in" id="orgInfoMgr"></select></div>
+    <label class="oc-fl" for="orgInfoTitle">Title</label>
+    <input type="text" class="bp-note-in" id="orgInfoTitle" placeholder="Their title">
+    <label class="oc-fl" for="orgInfoPhone">Phone</label>
+    <input type="text" class="bp-note-in" id="orgInfoPhone" placeholder="Phone number">
+    <label class="oc-fl" for="orgInfoEmail">Email</label>
+    <input type="text" class="bp-note-in" id="orgInfoEmail" placeholder="Email address">
+    <div class="og-mv"><span>Order in its column</span><button class="oc-btn" title="Move up" onclick="orgInfoMove(-1)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="oc-btn" title="Move down" onclick="orgInfoMove(1)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="oc-ifoot"><button class="uc-save" onclick="orgInfoSave()">Save</button><button class="oc-rm" onclick="orgInfoRemove()">Take off the chart</button></div>
+  </div>
+</div>
 <div class="edm-ov" id="edModal" onclick="if(event.target===this)edClose()" aria-hidden="true">
   <div class="edm-win" role="dialog" aria-modal="true" aria-labelledby="edMTitle">
     <div class="edm-head">
@@ -1697,7 +1764,7 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
 
       <div class="lead">&#129517; Our team</div>
       <div class="panel oc-panel">
-        <div class="panel-h">Org chart <span class="oc-sub">Who reports to whom &middot; updates live from Partners Roster</span></div>
+        <div class="panel-h"><div>Org chart <span class="oc-sub">Who reports to whom &middot; roles &amp; contacts</span></div><button class="oc-print" onclick="orgOnePager()" title="Open a printable one page version"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>One-pager</button></div>
         <div class="panel-b" id="homeOrg"><div class="oc-empty">Loading the team&hellip;</div></div>
       </div>
 
@@ -1844,7 +1911,7 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
             <div class="ed-ic">&#127891;</div><div class="ed-n">Trainings</div><div class="ed-d">Add or remove links in the training library</div>
           </button>
           <button class="ed-card" id="edm-org" onclick="edOpen('org')">
-            <div class="ed-ic">&#129517;</div><div class="ed-n">Org Chart</div><div class="ed-d">Set who reports to whom on the Home page chart</div>
+            <div class="ed-ic">&#129517;</div><div class="ed-n">Org Chart</div><div class="ed-d">Sections, people, titles and contacts, plus the printable one-pager</div>
           </button>
           <button class="ed-card" id="edm-team" onclick="edOpen('team')">
             <div class="ed-ic">&#128101;</div><div class="ed-n">Team &amp; Access</div><div class="ed-d">See who's registered and control who sees gated tabs</div>
@@ -2063,9 +2130,9 @@ a.ann-link:hover{background:var(--bg2);transform:translateX(3px);}
         <!-- TEAM & ACCESS -->
         <div class="ed-panel" id="ed-org">
           <div class="ed-where"><button class="wgo bk" onclick="edMenuTop()">&larr; All cards</button><span class="wl">Shows on</span><span class="wp">Home &rarr; Our team</span><button class="wgo" onclick="showSection('home')">See it live &rarr;</button></div>
-          <div class="ed-guide" style="margin-bottom:14px;"><span class="gi">&#129517;</span><div><b>Drag a person onto someone</b> to make them report to that person, or tap the chart button on any card to pick from a list. Everyone here comes live from Partners Roster, and changes save instantly in both places.</div></div>
+          <div class="ed-guide" style="margin-bottom:14px;"><span class="gi">&#129517;</span><div><b>Tap any card to edit it:</b> which section they're in, who they report to, their title, phone and email, or move them up and down. Sections are the colored headers; rename and reorder them below the chart. Names come live from Partners Roster.</div></div>
+          <div class="oc-tools"><button class="oc-print pri" onclick="orgAddOpen()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a person</button><button class="oc-print" onclick="orgSecAdd()"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M12 13v7M8.5 16.5h7"/></svg>Add a section</button><button class="oc-print" onclick="orgOnePager()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print one-pager</button></div>
           <div id="orgEdTree"></div>
-          <div class="oc-dropbar" id="orgDropBar" ondragover="orgBarOver(event,true)" ondragleave="orgBarOver(event,false)" ondrop="orgBarDrop(event)">Drag a card here to take it off the chart</div>
           <div id="orgEdLone"></div>
         </div>
         <div class="ed-panel" id="ed-team">
@@ -2984,7 +3051,6 @@ function hideLogin(){var l=document.getElementById('login');l.classList.add('hid
 // routing
 function showSection(name){
   if(typeof edClose==='function') edClose();
-  if(name==='home'&&typeof orgFitAll==='function') setTimeout(orgFitAll,60);
   if(typeof sectionAllowed==='function' && !sectionAllowed(name)) return;
   var views=document.querySelectorAll('.view');
   views.forEach(function(v){v.classList.remove('active');});
@@ -3106,6 +3172,7 @@ var HUB_SHARDS={
   trainings: function(){ return {items:HUB.trainings||[]}; },
   pie:      function(){ return {items:HUB.pie||[]}; },
   pmdb:     function(){ return {items:HUB.pmdb||[], seeded:1}; },
+  org:      function(){ return {org:HUB.org||null}; },
   wow:      function(){ return {values:HUB.wow.values||[], depts:HUB.wow.depts||[], spot:HUB.wow.spot||[], to:HUB.wow.to||'', cc:HUB.wow.cc||'', bcc:HUB.wow.bcc||''}; },
   eios_prod:  function(){ return {rows:(HUB.eios&&HUB.eios.prod)||[]}; },
   eios_leads: function(){ return {rows:(HUB.eios&&HUB.eios.leads)||[]}; },
@@ -3121,6 +3188,7 @@ function hubApplyShard(id, d){
   else if(id==='trainings'){ HUB.trainings=d.items||[]; }
   else if(id==='pie'){ HUB.pie=d.items||[]; }
   else if(id==='wow'){ HUB.wow={values:d.values||[], depts:d.depts||[], spot:d.spot||[], to:d.to||'', cc:d.cc||'', bcc:d.bcc||''}; if(typeof wowRender==='function') wowRender(); }
+  else if(id==='org'){ if(d.org) HUB.org=d.org; if(typeof orgRenderAll==='function') orgRenderAll(); }
   else if(id==='pmdb'){ HUB.pmdb=d.items||[]; HUB.pmdbSeeded=!!d.seeded||!!(d.items&&d.items.length); }
   else if(id==='eios_prod'){ if(!HUB.eios)HUB.eios={}; HUB.eios.prod=d.rows||[]; }
   else if(id==='eios_leads'){ if(!HUB.eios)HUB.eios={}; HUB.eios.leads=d.rows||[]; }
@@ -6024,150 +6092,321 @@ if(typeof loDatalist==='function') loDatalist();
 if(typeof peopleRender==='function') peopleRender();
 
 /* ============ ORG CHART ============
-   Same data as Partners Roster: each employee's reportsTo (an employeeId) on the
-   employees node in the Hype Desk Realtime Database. Edits here and in the roster
-   app write the same field, so both always match. */
-var ORG={drag:null, homeCentered:false, pick:null};
+   Leadership chart, curated in Settings and saved to hub/org (v2). Layout: a top row
+   (owner, president) over department sections; each section is a column of people, and a
+   person can report to someone in the same section (shown linked under them). Names come
+   live from Partners Roster when the person is in it; title, phone and email can be set
+   per person. Until it's edited in Settings the chart is built from ORG_SEED by name. */
+var ORG={pick:null, info:null};
+var ORG_SEED={
+  top:['Dan Trinidad','Leif Boyd'],
+  groups:[
+    {n:'Leadership & Sales', p:['Jason Malmstrom','Matt Perez']},
+    {n:'Recruiting, Onboarding & Transition', p:['Peter Schwartz','Rachael Gaines','Leif Potter']},
+    {n:'Loan Operations', p:['Kendra Tetz','JoAnn Lockard']},
+    {n:'Business Support', p:['Joel Morgan','Janine Thomas']}
+  ],
+  mgr:{'JoAnn Lockard':'Kendra Tetz'},
+  title:{'Dan Trinidad':'Partners Mortgage Owner','Leif Boyd':'President','Jason Malmstrom':'Director of Sales','Matt Perez':'National Director of Production','Peter Schwartz':'EVP of Business Development','Rachael Gaines':'Director of Onboarding','Leif Potter':'Originator/ Transition Loan Officer','Kendra Tetz':'Processing Manager','JoAnn Lockard':'Director of Closing Operations/ Closing Specialist','Joel Morgan':'Information Technology','Janine Thomas':'Office Administrator'},
+  phone:{'Dan Trinidad':'916-847-4946','Leif Boyd':'916-270-9088','Jason Malmstrom':'218-348-5225','Matt Perez':'949-202-9181','Peter Schwartz':'916-770-0053','Rachael Gaines':'916-801-2686','Leif Potter':'714-401-5678','Kendra Tetz':'916-232-5597 x800','JoAnn Lockard':'916-549-8083','Joel Morgan':'503-705-8405','Janine Thomas':'916-342-5296'},
+  email:{'Dan Trinidad':'dant@partnersmortgage.com','Leif Boyd':'leifb@partnersmortgage.com','Jason Malmstrom':'jmalmstrom@partnersmortgage.com','Matt Perez':'mattperez@partnersmortgage.com','Peter Schwartz':'Peter@partnersmortgage.com','Rachael Gaines':'rgaines@partnersmortgage.com','Leif Potter':'leifp@partnersmortgage.com','Kendra Tetz':'ktetz@partnersmortgage.com','JoAnn Lockard':'JoAnn@partnersmortgage.com','Joel Morgan':'jmorgan@partnersmortgage.com','Janine Thomas':'janinet@partnersmortgage.com'}
+};
+function orgCfg(){
+  var h=HUB.org;
+  if(h&&h.set&&h.v===2) return h;
+  var c={set:0, v:2, top:[], groups:[], mgr:{}, title:{}, phone:{}, email:{}, extra:[]}, idOf={};
+  var res=function(n){
+    if(idOf[n]) return idOf[n];
+    var e=(typeof empByName==='function')?empByName(n):null, id;
+    if(e) id=e.id; else { id='x_'+empKey(n); c.extra.push({id:id, name:n}); }
+    idOf[n]=id;
+    ['title','phone','email'].forEach(function(f){ if(ORG_SEED[f][n]) c[f][id]=ORG_SEED[f][n]; });
+    return id;
+  };
+  c.top=ORG_SEED.top.map(res);
+  c.groups=ORG_SEED.groups.map(function(g){ return {n:g.n, ids:g.p.map(res)}; });
+  Object.keys(ORG_SEED.mgr).forEach(function(n){ if(idOf[n]) c.mgr[idOf[n]]=idOf[ORG_SEED.mgr[n]]||''; });
+  return c;
+}
+/* first edit in Settings saves the seeded chart to hub/org; from then on hub/org is the source */
+function orgCfgMut(){
+  if(!(HUB.org&&HUB.org.set&&HUB.org.v===2)){ var c=orgCfg(); HUB.org=JSON.parse(JSON.stringify(c)); HUB.org.set=1; }
+  var o=HUB.org;
+  ['mgr','title','phone','email'].forEach(function(f){ if(!o[f]||typeof o[f]!=='object') o[f]={}; });
+  if(!o.top) o.top=[]; if(!o.groups) o.groups=[]; if(!o.extra) o.extra=[];
+  o.groups.forEach(function(g){ if(!g.ids) g.ids=[]; });
+  return o;
+}
+function orgRenderAll(){ if(typeof orgHomeRender==='function') orgHomeRender(); if(typeof orgEdRender==='function') orgEdRender(); }
+function orgSave(){ hubSave('org'); orgRenderAll(); }
+function orgPerson(c,id){
+  var r=null, x=null, L=(EMP&&EMP.list)||[], i;
+  for(i=0;i<(c.extra||[]).length;i++) if(c.extra[i].id===id) x=c.extra[i];
+  for(i=0;i<L.length;i++) if(L[i].id===id){ r=L[i]; break; }
+  if(!r&&x) r=empByName(x.name); /* they've since been added to the roster */
+  if(!r&&!x) return null;
+  var b=r||{name:x.name, role:'', phone:'', email:'', photo:''};
+  var t=(c.title||{})[id], ph=(c.phone||{})[id], em=(c.email||{})[id];
+  return {id:id, name:b.name, photo:b.photo||'', role:t||b.role||'', rosterRole:b.role||'',
+    phone:ph||b.phone||'', rosterPhone:b.phone||'', email:em||b.email||'', rosterEmail:b.email||'', extra:!r};
+}
 function orgModel(){
-  var L=(EMP&&EMP.list)||[], byId={}, kids={}, i, e, m;
-  for(i=0;i<L.length;i++) byId[L[i].id]=L[i];
-  for(i=0;i<L.length;i++){ e=L[i]; m=e.reportsTo; if(m&&byId[m]&&m!==e.id) (kids[m]=kids[m]||[]).push(e); }
-  var by=function(a,b){ return a.name.localeCompare(b.name); };
-  Object.keys(kids).forEach(function(k){ kids[k].sort(by); });
-  var roots=L.filter(function(e){ return !e.reportsTo||!byId[e.reportsTo]||e.reportsTo===e.id; });
-  return {byId:byId, kids:kids, trees:roots.filter(function(e){ return kids[e.id]; }).sort(by), lone:roots.filter(function(e){ return !kids[e.id]; }).sort(by)};
+  var c=orgCfg(), P={}, all=[];
+  var get=function(id){ if(P[id]===undefined){ P[id]=orgPerson(c,id); if(P[id]) all.push(P[id]); } return P[id]; };
+  var top=(c.top||[]).map(get).filter(Boolean);
+  var groups=(c.groups||[]).map(function(g,gi){
+    var ppl=(g.ids||[]).map(get).filter(Boolean), inG={}, kids={}, leads=[], seq=[], seen={};
+    ppl.forEach(function(p){ inG[p.id]=1; });
+    ppl.forEach(function(p){ var m=(c.mgr||{})[p.id]; if(m&&inG[m]&&m!==p.id) (kids[m]=kids[m]||[]).push(p); else leads.push(p); });
+    var walk=function(p,d){ if(seen[p.id]) return; seen[p.id]=1; seq.push({p:p,d:d}); (kids[p.id]||[]).forEach(function(k){ walk(k,d+1); }); };
+    leads.forEach(function(p){ walk(p,0); });
+    ppl.forEach(function(p){ if(!seen[p.id]) walk(p,0); });
+    return {n:g.n||'', gi:gi, seq:seq};
+  });
+  return {cfg:c, top:top, groups:groups, all:all, byId:P};
 }
-function orgDesc(M,id){ var out={}, st=(M.kids[id]||[]).slice(), c; while(st.length){ c=st.pop(); if(out[c.id]) continue; out[c.id]=1; (M.kids[c.id]||[]).forEach(function(k){ st.push(k); }); } return out; }
-function orgAv(e,sz){
-  var ini=e.name.split(/\s+/).map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase();
-  return e.photo?'<img class="oc-av" style="width:'+sz+'px;height:'+sz+'px;" src="'+escH(e.photo)+'" alt="" loading="lazy">':'<span class="oc-av ini" style="width:'+sz+'px;height:'+sz+'px;">'+escH(ini)+'</span>';
+/* where a person sits: 'top' or 'g<index>' */
+function orgPlaceOf(c,id){
+  if((c.top||[]).indexOf(id)>=0) return 'top';
+  for(var i=0;i<(c.groups||[]).length;i++) if((c.groups[i].ids||[]).indexOf(id)>=0) return 'g'+i;
+  return '';
 }
-function orgCard(e,edit){
-  var dnd=edit?' draggable="true" ondragstart="orgDragStart(event,\''+escH(e.id)+'\')" ondragend="orgDragEnd()" ondragover="orgDragOver(event,\''+escH(e.id)+'\')" ondragleave="orgDragLeave(event)" ondrop="orgDrop(event,\''+escH(e.id)+'\')"':'';
-  return '<div class="oc-card'+(edit?' ed':'')+'" data-id="'+escH(e.id)+'"'+dnd+'>'
-    +orgAv(e,34)
-    +'<div class="oc-txt"><div class="oc-n">'+escH(e.name)+'</div>'+(e.role?'<div class="oc-r">'+escH(e.role)+'</div>':'')+'</div>'
-    +(edit?'<button class="oc-btn" title="Set who they report to" onclick="event.stopPropagation();orgPickOpen(\''+escH(e.id)+'\')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></button>':'')
-    +'</div>';
-}
-/* compact layout: people with no reports of their own are stacked in a column under their
-   manager instead of spread in a row, so the chart stays narrow enough to read when fitted */
-function orgNode(M,e,edit){
-  var cs=M.kids[e.id], h='<li>'+orgCard(e,edit);
-  if(cs&&cs.length){
-    var leaves=cs.filter(function(c){ return !M.kids[c.id]; }), branches=cs.filter(function(c){ return M.kids[c.id]; });
-    h+='<ul>';
-    if(leaves.length>=2){
-      h+='<li><div class="oc-stack">'+leaves.map(function(c){ return orgCard(c,edit); }).join('')+'</div></li>';
-    } else if(leaves.length===1){ h+='<li>'+orgCard(leaves[0],edit)+'</li>'; }
-    branches.forEach(function(c){ h+=orgNode(M,c,edit); });
-    h+='</ul>';
+/* ---- shared chart markup (Home, Settings, one-pager) ---- */
+function orgChartHtml(M,edit){
+  var pen='<span class="og-pen"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span>';
+  var click=function(p){ return edit?' onclick="orgInfoOpen(\''+escH(p.id)+'\')" title="Edit '+escH(p.name)+'"':''; };
+  var h='<div class="og'+(edit?' og-ed':'')+'">';
+  if(M.top.length){
+    h+='<div class="og-top">';
+    M.top.forEach(function(p,i){
+      var c2=[p.phone,p.email].filter(Boolean).map(escH).join(' · ');
+      if(i) h+='<div class="og-v"></div>';
+      h+='<div class="og-tc"'+click(p)+'>'+(edit?pen:'')+'<div class="og-tc1"><b>'+escH(p.name)+'</b>'+(p.role?' <span>· '+escH(p.role)+'</span>':'')+'</div>'+(c2?'<div class="og-tc2">'+c2+'</div>':'')+'</div>';
+    });
+    h+='</div>';
   }
-  return h+'</li>';
-}
-/* phones: an indented outline instead of a wide tree, so it fits at full size */
-function orgOutlineHtml(M,edit){
-  var h='<div class="oc-outline">';
-  function walk(e){
-    var cs=M.kids[e.id]||[], out='<div class="oc-o-item">'+orgCard(e,edit);
-    if(cs.length){ out+='<div class="oc-o-kids">'+cs.map(walk).join('')+'</div>'; }
-    return out+'</div>';
+  var G=M.groups.filter(function(g){ return edit||g.seq.length; }), n=G.length;
+  if(n){
+    if(M.top.length) h+='<div class="og-v"></div>';
+    h+='<div class="og-groups" style="grid-template-columns:repeat('+n+',minmax(0,1fr));">';
+    if(n>1&&M.top.length) h+='<div class="og-rail" style="left:calc('+(50/n)+'% - '+(14*(n-1)/n/2)+'px);right:calc('+(50/n)+'% - '+(14*(n-1)/n/2)+'px);"></div>';
+    G.forEach(function(g){
+      h+='<div class="og-col'+(M.top.length&&n>1?' og-drop':'')+'"><div class="og-gh">'+escH(g.n)+'</div><div class="og-list">';
+      g.seq.forEach(function(s){
+        var p=s.p;
+        if(s.d) h+='<div class="og-link"></div>';
+        h+='<div class="og-pc'+(s.d?' sub':'')+'"'+click(p)+'>'+(edit?pen:'')+'<div class="og-pn">'+escH(p.name)+'</div>'
+          +(p.role?'<div class="og-pt">'+escH(p.role)+'</div>':'')
+          +(p.phone?'<div class="og-pd">'+escH(p.phone)+'</div>':'')
+          +(p.email?'<div class="og-pd">'+escH(p.email)+'</div>':'')+'</div>';
+      });
+      if(!g.seq.length) h+='<div class="og-none">No one here yet. Use Add a person.</div>';
+      h+='</div></div>';
+    });
+    h+='</div>';
   }
-  M.trees.forEach(function(r){ h+=walk(r); });
   return h+'</div>';
 }
-function orgNarrow(box){ return (box&&box.clientWidth?box.clientWidth:window.innerWidth)<640; }
-function orgTreesHtml(M,edit){
-  var h='<div class="oc-wrap">';
-  M.trees.forEach(function(r){ h+='<ul class="oc-tree">'+orgNode(M,r,edit)+'</ul>'; });
-  return h+'</div>';
-}
-/* scale the whole chart down to fit its box, no scrolling; never scales up past full size */
-function orgFit(box){
-  if(!box) return;
-  var inner=box.querySelector('.oc-wrap'); if(!inner) return;
-  inner.style.transform='none'; inner.style.marginLeft='0';
-  var cs=window.getComputedStyle(box);
-  var avail=box.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
-  var w=inner.scrollWidth, h=inner.offsetHeight;
-  if(!w||!avail) return;
-  var sc=Math.min(1, avail/w);
-  inner.style.transform='scale('+sc+')';
-  inner.style.marginLeft=Math.max(0,(avail-w*sc)/2)+'px';
-  box.style.height=(h*sc+parseFloat(cs.paddingTop||0)+parseFloat(cs.paddingBottom||0))+'px';
-}
-function orgFitAll(){ document.querySelectorAll('.oc-scroll').forEach(orgFit); }
-var ORG_FIT_T=null;
-window.addEventListener('resize',function(){ if(ORG_FIT_T) clearTimeout(ORG_FIT_T); ORG_FIT_T=setTimeout(function(){ var hb=document.getElementById('homeOrg'); if(hb&&ORG.homeMode&&((orgNarrow(hb)?'o':'t')!==ORG.homeMode)) orgHomeRender(); orgFitAll(); },120); });
+function orgHasPeople(M){ return M.top.length||M.groups.some(function(g){ return g.seq.length; }); }
 /* ---- Home: view only ---- */
 function orgHomeRender(){
   var box=document.getElementById('homeOrg'); if(!box) return;
-  if(typeof EMP==='undefined'||EMP.err){ box.innerHTML='<div class="oc-empty">Couldn\u2019t load the team list right now.</div>'; return; }
-  if(!EMP.ready){ box.innerHTML='<div class="oc-empty">Loading the team\u2026</div>'; return; }
+  if(typeof EMP==='undefined'||EMP.err){ box.innerHTML='<div class="oc-empty">Couldn’t load the team list right now.</div>'; return; }
+  if(!EMP.ready){ box.innerHTML='<div class="oc-empty">Loading the team…</div>'; return; }
   var M=orgModel();
-  if(!M.trees.length){ box.innerHTML='<div class="oc-empty">The org chart is being set up. Check back soon.</div>'; return; }
-  if(orgNarrow(box)){ box.innerHTML=orgOutlineHtml(M,false); ORG.homeMode='o'; return; }
-  ORG.homeMode='t';
-  box.innerHTML='<div class="oc-scroll" id="homeOrgScroll">'+orgTreesHtml(M,false)+'</div>';
-  var sc=document.getElementById('homeOrgScroll');
-  orgFit(sc); requestAnimationFrame(function(){ orgFit(sc); });
+  box.innerHTML=orgHasPeople(M)?orgChartHtml(M,false):'<div class="oc-empty">The org chart is being set up. Check back soon.</div>';
 }
 /* ---- Settings: editable ---- */
 function orgEdRender(){
-  var box=document.getElementById('orgEdTree'), lone=document.getElementById('orgEdLone'); if(!box) return;
-  if(EMP.err){ box.innerHTML='<div class="ed-empty">Couldn\u2019t load the team list, try again.</div>'; if(lone) lone.innerHTML=''; return; }
-  if(!EMP.ready){ box.innerHTML='<div class="ed-empty">Loading the team\u2026</div>'; return; }
+  var box=document.getElementById('orgEdTree'); if(!box) return;
+  if(EMP.err){ box.innerHTML='<div class="ed-empty">Couldn’t load the team list, try again.</div>'; return; }
+  if(!EMP.ready){ box.innerHTML='<div class="ed-empty">Loading the team…</div>'; return; }
   var M=orgModel();
-  box.innerHTML=!M.trees.length?'':(orgNarrow(box)?orgOutlineHtml(M,true):'<div class="oc-scroll">'+orgTreesHtml(M,true)+'</div>');
-  if(!M.trees.length) box.innerHTML='<div class="ed-empty">No one is on the chart yet. Drag someone from the list below onto another person to start.</div>';
-  var sc=box.querySelector('.oc-scroll');
-  if(sc){ orgFit(sc); requestAnimationFrame(function(){ orgFit(sc); }); }
-  if(lone){
-    lone.innerHTML=M.lone.length
-      ?'<div class="oc-lbl">Not on the chart yet ('+M.lone.length+') \u00B7 drag onto a person, or use their button</div><div class="oc-lone">'+M.lone.map(function(e){ return orgCard(e,true); }).join('')+'</div>'
-      :'';
+  box.innerHTML='<div class="og-edwrap">'+orgChartHtml(M,true)+'</div>';
+  orgSecRender();
+}
+function orgSecRender(){
+  var box=document.getElementById('orgEdLone'); if(!box) return;
+  var c=orgCfg(), G=c.groups||[];
+  var ic=function(d){ return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'; };
+  var h='<div class="oc-lbl">Sections, left to right</div>';
+  G.forEach(function(g,i){
+    h+='<div class="og-secrow"><input type="text" class="bp-note-in" value="'+escH(g.n)+'" onchange="orgSecName('+i+',this.value)" placeholder="Section name">'
+      +'<span class="og-seccount">'+(g.ids||[]).length+'</span>'
+      +'<button class="oc-btn" title="Move left" onclick="orgSecMove('+i+',-1)"'+(i?'':' disabled')+'>'+ic('M15 18l-6-6 6-6')+'</button>'
+      +'<button class="oc-btn" title="Move right" onclick="orgSecMove('+i+',1)"'+(i<G.length-1?'':' disabled')+'>'+ic('M9 18l6-6-6-6')+'</button>'
+      +'<button class="oc-btn" title="Delete section" onclick="orgSecDel('+i+')">'+ic('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')+'</button></div>';
+  });
+  if(!G.length) h+='<div class="ed-empty">No sections yet.</div>';
+  box.innerHTML=h;
+}
+function orgSecName(i,v){ var c=orgCfgMut(); v=String(v||'').trim(); if(!c.groups[i]) return; if(!v){ hubToast('A section needs a name.'); orgSecRender(); return; } c.groups[i].n=v; orgSave(); }
+function orgSecMove(i,d){ var c=orgCfgMut(), j=i+d; if(!c.groups[i]||!c.groups[j]) return; var t=c.groups[i]; c.groups[i]=c.groups[j]; c.groups[j]=t; orgSave(); }
+function orgSecDel(i){
+  var c=orgCfgMut(); if(!c.groups[i]) return;
+  if((c.groups[i].ids||[]).length){ hubToast('Move or remove the people in '+c.groups[i].n+' first.'); return; }
+  c.groups.splice(i,1); orgSave(); hubToast('Section deleted.');
+}
+function orgSecAdd(){
+  if(typeof EMP==='undefined'||!EMP.ready){ hubToast('Still loading the team list.'); return; }
+  var c=orgCfgMut(); c.groups.push({n:'New section', ids:[]}); orgSave();
+  setTimeout(function(){ var ins=document.querySelectorAll('#orgEdLone .og-secrow input'); var el=ins[ins.length-1]; if(el){ el.focus(); el.select(); } },60);
+}
+function orgRemove(id){
+  var c=orgCfgMut(), M=orgModel(), p=M.byId[id];
+  c.top=c.top.filter(function(x){ return x!==id; });
+  c.groups.forEach(function(g){ g.ids=g.ids.filter(function(x){ return x!==id; }); });
+  delete c.mgr[id];
+  Object.keys(c.mgr).forEach(function(k){ if(c.mgr[k]===id) delete c.mgr[k]; });
+  c.extra=c.extra.filter(function(x){ return x.id!==id; });
+  orgSave(); hubToast((p?p.name:'They')+' is off the chart.');
+}
+/* ---- edit one person ---- */
+function orgInfoOpen(id){
+  var M=orgModel(), p=M.byId[id]; if(!p) return;
+  ORG.info=id;
+  var c=M.cfg, set=function(k,v,ph){ var el=document.getElementById(k); if(el){ el.value=v||''; if(ph!==undefined) el.placeholder=ph; } };
+  var t=document.getElementById('orgInfoT'); if(t) t.textContent=p.name;
+  var pl=document.getElementById('orgInfoPlace');
+  if(pl){
+    var h='<option value="top">Top row (above the sections)</option>';
+    (c.groups||[]).forEach(function(g,i){ h+='<option value="g'+i+'">'+escH(g.n)+'</option>'; });
+    pl.innerHTML=h; pl.value=orgPlaceOf(c,id)||'top';
   }
+  orgInfoMgrFill((c.mgr||{})[id]||'');
+  set('orgInfoTitle',p.role, p.rosterRole?('Roster title: '+p.rosterRole):'Their title');
+  set('orgInfoPhone',p.phone, p.rosterPhone||'Phone number');
+  set('orgInfoEmail',p.email, p.rosterEmail||'Email address');
+  var o=document.getElementById('orgInfoOv'); if(o) o.classList.add('on');
 }
-function orgSet(id,mgr){
-  var M=orgModel(), e=M.byId[id];
-  if(!e||!HYPE.db) return;
-  if(mgr===id){ hubToast('Someone can\u2019t report to themselves.'); return; }
-  if(mgr&&orgDesc(M,id)[mgr]){ hubToast('That would create a loop in the chart.'); return; }
-  HYPE.db.ref('employees/'+(e.key||e.id)+'/reportsTo').set(mgr||'').then(function(){
-    var m=mgr?M.byId[mgr]:null;
-    hubToast(m?(e.name+' now reports to '+m.name+'.'):(e.name+' is off the chart.'));
-  }).catch(function(err){ hubToast('Couldn\u2019t save ('+(err&&err.code||'error')+').'); });
+function orgInfoMgrFill(cur){
+  var sel=document.getElementById('orgInfoMgr'), wrap=document.getElementById('orgInfoMgrW'); if(!sel) return;
+  var id=ORG.info, c=orgCfg(), pl=(document.getElementById('orgInfoPlace')||{}).value||'top';
+  if(pl==='top'){ if(wrap) wrap.style.display='none'; sel.innerHTML='<option value=""></option>'; return; }
+  if(wrap) wrap.style.display='';
+  var g=c.groups[+pl.slice(1)]||{ids:[]}, M=orgModel();
+  /* can't report to themselves or to anyone who reports to them */
+  var below={}, st=[id], k;
+  while(st.length){ k=st.pop(); Object.keys(c.mgr||{}).forEach(function(x){ if(c.mgr[x]===k&&!below[x]){ below[x]=1; st.push(x); } }); }
+  var h='<option value="">No one (directly under the section)</option>';
+  g.ids.forEach(function(x){ if(x===id||below[x]||!M.byId[x]) return; h+='<option value="'+escH(x)+'">'+escH(M.byId[x].name)+'</option>'; });
+  sel.innerHTML=h; sel.value=cur||''; if(sel.value!==(cur||'')) sel.value='';
 }
-function orgDragStart(ev,id){ ORG.drag=id; try{ ev.dataTransfer.setData('text/plain',id); ev.dataTransfer.effectAllowed='move'; }catch(x){} var bar=document.getElementById('orgDropBar'); if(bar) bar.classList.add('armed'); }
-function orgDragEnd(){ ORG.drag=null; document.querySelectorAll('.oc-card.over').forEach(function(c){ c.classList.remove('over'); }); var bar=document.getElementById('orgDropBar'); if(bar) bar.classList.remove('armed','over'); }
-function orgDragOver(ev,id){ if(ORG.drag&&ORG.drag!==id){ ev.preventDefault(); ev.currentTarget.classList.add('over'); } }
-function orgDragLeave(ev){ ev.currentTarget.classList.remove('over'); }
-function orgDrop(ev,id){ ev.preventDefault(); var d=ORG.drag; orgDragEnd(); if(d) orgSet(d,id); }
-function orgBarOver(ev,on){ if(!ORG.drag) return; ev.preventDefault(); var b=document.getElementById('orgDropBar'); if(b) b.classList.toggle('over',!!on); }
-function orgBarDrop(ev){ ev.preventDefault(); var d=ORG.drag; orgDragEnd(); if(d) orgSet(d,''); }
-/* "reports to" picker (works on phones too) */
-function orgPickOpen(id){
-  var M=orgModel(), e=M.byId[id]; if(!e) return;
-  ORG.pick=id;
-  var t=document.getElementById('orgPickT'); if(t) t.textContent='Who does '+e.name+' report to?';
+function orgInfoClose(){ ORG.info=null; var o=document.getElementById('orgInfoOv'); if(o) o.classList.remove('on'); }
+function orgInfoSave(){
+  var id=ORG.info; if(!id) return;
+  var M=orgModel(), p=M.byId[id]; if(!p){ orgInfoClose(); return; }
+  var g=function(k){ return String((document.getElementById(k)||{}).value||'').trim(); };
+  var c=orgCfgMut(), was=orgPlaceOf(c,id), pl=g('orgInfoPlace')||'top';
+  if(pl!==was){
+    c.top=c.top.filter(function(x){ return x!==id; });
+    c.groups.forEach(function(gr){ gr.ids=gr.ids.filter(function(x){ return x!==id; }); });
+    if(pl==='top') c.top.push(id); else if(c.groups[+pl.slice(1)]) c.groups[+pl.slice(1)].ids.push(id);
+  }
+  var m=pl==='top'?'':g('orgInfoMgr');
+  if(m) c.mgr[id]=m; else delete c.mgr[id];
+  var put=function(f,v,roster){ if(v&&v!==roster) c[f][id]=v; else delete c[f][id]; };
+  put('title',g('orgInfoTitle'),p.rosterRole);
+  put('phone',g('orgInfoPhone'),p.rosterPhone);
+  put('email',g('orgInfoEmail'),p.rosterEmail);
+  orgInfoClose(); orgSave(); hubToast('Saved '+p.name+'.');
+}
+function orgInfoMove(d){
+  var id=ORG.info; if(!id) return;
+  var c=orgCfgMut(), pl=orgPlaceOf(c,id), arr=pl==='top'?c.top:(c.groups[+String(pl).slice(1)]||{}).ids;
+  if(!arr) return;
+  var i=arr.indexOf(id), j=i+d; if(i<0||j<0||j>=arr.length) return;
+  arr[i]=arr[j]; arr[j]=id; orgSave();
+}
+function orgInfoRemove(){ var id=ORG.info; orgInfoClose(); if(id) orgRemove(id); }
+/* ---- add someone (roster, or a name that isn't in the roster yet) ---- */
+function orgAddOpen(){
+  if(typeof EMP==='undefined'||!EMP.ready){ hubToast('Still loading the team list.'); return; }
+  ORG.pick='+';
+  var t=document.getElementById('orgPickT'); if(t) t.textContent='Add someone to the chart';
   var q=document.getElementById('orgPickQ'); if(q) q.value='';
   orgPickRender();
   var o=document.getElementById('orgPickOv'); if(o) o.classList.add('on');
 }
 function orgPickRender(){
   var box=document.getElementById('orgPickList'); if(!box||!ORG.pick) return;
-  var M=orgModel(), me=M.byId[ORG.pick], desc=orgDesc(M,ORG.pick);
-  var q=((document.getElementById('orgPickQ')||{}).value||'').trim().toLowerCase();
-  var h='<button class="oc-opt top'+(!me.reportsTo?' cur':'')+'" onclick="orgPickSet(\'\')"><b>No one</b><span>Top of a chart, or take them off it</span></button>';
+  var M=orgModel(), raw=((document.getElementById('orgPickQ')||{}).value||'').trim(), q=raw.toLowerCase(), h='', n=0;
   EMP.list.forEach(function(x){
-    if(x.id===ORG.pick||desc[x.id]) return;
-    if(q&&(x.name+' '+x.role+' '+x.team).toLowerCase().indexOf(q)<0) return;
-    h+='<button class="oc-opt'+(me.reportsTo===x.id?' cur':'')+'" onclick="orgPickSet(\''+escH(x.id)+'\')">'+orgAv(x,28)+'<div><b>'+escH(x.name)+'</b><span>'+escH([x.role,x.team].filter(Boolean).join(' \u00B7 '))+'</span></div></button>';
+    if(M.byId[x.id]) return;
+    if(q&&(x.name+' '+(x.role||'')+' '+(x.team||'')).toLowerCase().indexOf(q)<0) return;
+    n++;
+    h+='<button class="oc-opt" onclick="orgPickSet(\''+escH(x.id)+'\')">'+orgAv(x,28)+'<div><b>'+escH(x.name)+'</b><span>'+escH([x.role,x.team].filter(Boolean).join(' · '))+'</span></div></button>';
   });
-  box.innerHTML=h;
+  if(raw.length>2) h+='<button class="oc-opt top" onclick="orgPickSet(\'\')"><b>Add “'+escH(raw)+'”</b><span>Someone who isn’t in Partners Roster yet</span></button>';
+  box.innerHTML=(n||raw.length>2)?h:'<div class="oc-empty">Type a name to find someone.</div>';
 }
-function orgPickSet(mgr){ var id=ORG.pick; orgPickClose(); if(id) orgSet(id,mgr); }
+function orgPickSet(id){
+  var raw=((document.getElementById('orgPickQ')||{}).value||'').trim();
+  orgPickClose();
+  var c=orgCfgMut();
+  if(!id){ if(!raw) return; id='x_'+empKey(raw)+'_'+Date.now().toString(36); c.extra.push({id:id, name:raw}); }
+  if(!orgPlaceOf(c,id)){ if(c.groups.length) c.groups[0].ids.push(id); else c.top.push(id); }
+  orgSave();
+  setTimeout(function(){ orgInfoOpen(id); },80);
+}
 function orgPickClose(){ ORG.pick=null; var o=document.getElementById('orgPickOv'); if(o) o.classList.remove('on'); }
+function orgAv(e,sz){
+  var ini=String(e.name||'').split(/\s+/).map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase();
+  return e.photo?'<img class="oc-av" style="width:'+sz+'px;height:'+sz+'px;" src="'+escH(e.photo)+'" alt="" loading="lazy">':'<span class="oc-av ini" style="width:'+sz+'px;height:'+sz+'px;">'+escH(ini)+'</span>';
+}
+
+/* ---- printable one-pager (letter, landscape) ---- */
+function orgOnePager(){
+  if(typeof EMP==='undefined'||!EMP.ready){ hubToast('Still loading the team list.'); return; }
+  var M=orgModel(); if(!orgHasPeople(M)){ hubToast('No one is on the chart yet.'); return; }
+  var w=window.open('','_blank');
+  if(!w){ hubToast('Allow pop-ups for this site to open the one-pager.'); return; }
+  var ln='#8fb9bd';
+  var css='@page{size:letter landscape;margin:0;}'
+    +'*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
+    +'html,body{margin:0;background:#e9eeee;}'
+    +'body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#15292c;}'
+    +'.bar{position:sticky;top:0;display:flex;justify-content:center;gap:12px;padding:12px;background:#0f3a3e;z-index:2;}'
+    +'.bar button{font:600 13px Inter,Arial,sans-serif;border:0;border-radius:20px;padding:9px 18px;cursor:pointer;background:#fff;color:#0f6f78;}'
+    +'.bar span{color:#cfe6e8;font-size:12.5px;align-self:center;}'
+    +'.page{width:11in;height:8.5in;margin:18px auto;background:#fff;border-top:7px solid #0f7d86;padding:.34in .5in .3in;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12);}'
+    +'.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}'
+    +'.k{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#0f7d86;}'
+    +'.t{font-size:27px;font-weight:800;letter-spacing:-.01em;margin-top:3px;color:#15292c;}'
+    +'.r{font-size:11px;color:#55686c;padding-bottom:5px;}'
+    +'.og-top{display:flex;flex-direction:column;align-items:center;}'
+    +'.og-tc{background:#173a3e;color:#fff;border-radius:6px;padding:9px 22px 10px;text-align:center;min-width:3.3in;}'
+    +'.og-tc1 b{font-size:13.5px;font-weight:800;}.og-tc1 span{font-size:10.5px;font-weight:600;color:#e4f0f1;}'
+    +'.og-tc2{font-size:10.5px;color:#dbe8e9;margin-top:4px;}'
+    +'.og-v{width:1.5px;height:12px;background:'+ln+';margin:0 auto;}'
+    +'.og-groups{position:relative;display:grid;gap:14px;}'
+    +'.og-rail{position:absolute;top:0;height:1.5px;background:'+ln+';}'
+    +'.og-col{position:relative;min-width:0;}'
+    +'.og-drop{padding-top:14px;}.og-drop::before{content:"";position:absolute;top:0;left:50%;width:1.5px;height:14px;margin-left:-.75px;background:'+ln+';}'
+    +'.og-gh{background:#0f7d86;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;border-radius:6px;padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;line-height:1.35;}'
+    +'.og-list{display:flex;flex-direction:column;padding-top:14px;}'
+    +'.og-pc{background:#f4f8f8;border:1px solid #d4e4e6;border-radius:7px;padding:12px 13px 13px;margin-top:12px;min-width:0;}'
+    +'.og-list>.og-pc:first-child{margin-top:0;}'
+    +'.og-pc.sub{margin-top:0;background:#e8f1f2;}'
+    +'.og-link{width:1.5px;height:16px;background:'+ln+';margin:0 auto;}'
+    +'.og-pn{font-size:12.5px;font-weight:800;color:#15292c;}'
+    +'.og-pt{font-size:9.5px;font-weight:700;color:#0f7d86;margin-top:3px;line-height:1.3;}'
+    +'.og-pd{font-size:9.5px;color:#4b5e62;margin-top:2px;overflow-wrap:anywhere;}'
+    +'.og-none{display:none;}'
+    +'.ft{margin-top:auto;border-top:1px solid #d4e4e6;padding-top:10px;display:flex;justify-content:space-between;align-items:center;}'
+    +'.ft b{color:#0f7d86;font-size:13px;font-weight:800;}.ft span{font-size:9.5px;color:#55686c;}'
+    +'@media print{html,body{background:#fff;}.bar{display:none;}.page{margin:0;box-shadow:none;}}';
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>Partners Mortgage Organization Chart</title>'
+    +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">'
+    +'<style>'+css+'</style></head><body>'
+    +'<div class="bar"><button onclick="window.print()">Print or save as PDF</button><span>Letter, landscape, margins None. Turn on background graphics for the colors.</span></div>'
+    +'<div class="page">'
+    +'<div class="hd"><div><div class="k">PARTNERS MORTGAGE</div><div class="t">Organization Chart</div></div><div class="r">Who reports to whom • Roles &amp; contacts</div></div>'
+    +orgChartHtml(M,false)
+    +'<div class="ft"><b>Partners. You Matter.</b><span>See the At-a-Glance Contact Guide for each role’s responsibilities</span></div>'
+    +'</div></body></html>';
+  w.document.open(); w.document.write(html); w.document.close();
+}
 
 /* ============ BEHIND THE WOW ============
    Nominations are emailed to the address set in Settings (via FormSubmit). A backup
