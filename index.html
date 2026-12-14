@@ -944,6 +944,44 @@ span.cc-lo-av.ini{display:inline-flex;align-items:center;justify-content:center;
 .ph-barleg{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-top:6px;}
 .ph-why{font-size:10.5px;line-height:1.55;color:var(--ink-soft);margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .ph-spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:52px;display:block;opacity:.9;}
+.sm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;}
+.sm-arrow{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--bg1);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s;}
+.sm-arrow svg,.sm-sel svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.sm-arrow:hover:not([disabled]){border-color:var(--teal);color:var(--teal);}
+.sm-arrow[disabled]{opacity:.3;cursor:default;}
+.sm-sel{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg1);color:var(--teal);cursor:pointer;}
+.sm-sel select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:600;padding-right:4px;cursor:pointer;outline:none;}
+.sm-sel select option{background:var(--bg1);color:var(--ink);}
+.sm-now{height:36px;border-radius:20px;border:1px solid rgba(255,172,39,.45);background:rgba(255,172,39,.08);color:var(--gold);font-family:var(--sans);font-size:12.5px;font-weight:600;padding:0 14px;cursor:pointer;}
+.sm-now:hover{background:rgba(255,172,39,.16);}
+.sm-past{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);}
+.ph-rec{display:flex;flex-direction:column;margin-top:12px;}
+.ph-rec span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);}
+.ph-rec b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--ink);line-height:1.2;margin-top:2px;}
+.ph-rec em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+.mc{position:relative;background:linear-gradient(150deg,rgba(255,172,39,.10),var(--bg1) 46%,rgba(37,186,196,.05));border:1px solid rgba(255,172,39,.32);border-radius:20px;padding:22px 24px 24px;margin:0 0 18px;box-shadow:var(--card-sh);overflow:hidden;}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),#FFD27A 50%,var(--gold-d));}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+.mc-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.mc-title{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,36px);line-height:1.1;color:var(--ink);margin-top:4px;}
+.mc-sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+.mc-count{display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
+.mc-count b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:46px;line-height:1;color:var(--gold);text-shadow:0 0 30px rgba(255,172,39,.25);}
+.mc-count span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-top:4px;}
+.mc-count i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:6px;}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;}
+.mc-card{display:flex;align-items:center;gap:12px;background:var(--bg1);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;min-width:0;}
+.mc-card.top{border-color:rgba(255,172,39,.55);background:linear-gradient(135deg,rgba(255,172,39,.12),var(--bg1) 70%);}
+.mc-rank{font-family:var(--mono);font-size:11px;color:var(--gray);width:16px;text-align:center;flex-shrink:0;}
+.mc-card.top .mc-rank{color:var(--gold);font-weight:700;}
+.mc-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid rgba(255,172,39,.5);}
+.mc-av.ini{display:inline-flex;align-items:center;justify-content:center;background:var(--bg2);color:var(--gold);font-family:var(--mono);font-size:11px;font-weight:700;}
+.mc-who{flex:1;min-width:0;}
+.mc-name{font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere;}
+.mc-loans{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:1px;}
+.mc-amt{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+.mc-empty{font-size:13px;color:var(--ink-soft);padding:16px;border:1px dashed rgba(255,172,39,.3);border-radius:14px;text-align:center;}
+@media(max-width:640px){ .mc{padding:18px 16px 18px;} .mc-count{align-items:flex-start;text-align:left;} .mc-grid{grid-template-columns:1fr;} .sm-past{width:100%;} }
 .ph-wins{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
 .ph-wl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:4px;}
 .ph-win{display:inline-flex;align-items:center;gap:7px;background:var(--bg1);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);}
@@ -5149,9 +5187,11 @@ function loBoard(rows,valFmt){
   html+='<div class="sd-lb-cols"><span></span><span></span><span></span><span></span><span>share</span><span>units</span><span>avg</span><span>volume</span></div>';
   return html+'</div>';
 }
-function dayBars(rows,title){
-  var now=new Date(), dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(), today=now.getDate();
-  var pref=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-';
+function dayBars(rows,title,ym){
+  var now=new Date(), yy=now.getFullYear(), mm=now.getMonth(), today=now.getDate();
+  if(ym&&ym!==ymNow()){ yy=+ym.slice(0,4); mm=+ym.slice(5,7)-1; today=0; }
+  var dim=new Date(yy,mm+1,0).getDate();
+  var pref=yy+'-'+('0'+(mm+1)).slice(-2)+'-';
   var per=[],cnt=[],i,max=0,r;
   for(i=1;i<=dim;i++){ per.push(0); cnt.push(0); }
   for(i=0;i<rows.length;i++){ r=rows[i]; if(r.d&&r.d.indexOf(pref)===0){ var day=parseInt(r.d.slice(-2),10); per[day-1]+=r.amt; cnt[day-1]++; } }
@@ -5186,7 +5226,7 @@ function dayBars(rows,title){
     }
   }
   svg+='</svg>';
-  return '<div class="sd-chart"><div class="sd-ct">'+title+' <span class="sdc-legend">day of month \u00B7 gold = today</span></div>'+svg+'</div>';
+  return '<div class="sd-chart"><div class="sd-ct">'+title+' <span class="sdc-legend">day of month'+(today?' \u00B7 gold = today':'')+'</span></div>'+svg+'</div>';
 }
 function sdEmpty(what){
   return '<div class="sd-empty"><div class="sd-empty-e">\uD83D\uDCC1</div><div class="sd-empty-t">No '+what+' data yet</div>'
@@ -5464,9 +5504,10 @@ function fcWhy(fc){
   w+=' Rewrites with every upload.';
   return w;
 }
-function phSpark(prod){
-  var now=new Date(), y=now.getFullYear(), mo=now.getMonth();
-  var dim=new Date(y,mo+1,0).getDate(), today=now.getDate();
+function phSpark(prod,ym){
+  var now=new Date(), y=now.getFullYear(), mo=now.getMonth(), today=now.getDate();
+  if(ym&&ym!==ymNow()){ y=+ym.slice(0,4); mo=+ym.slice(5,7)-1; today=0; }
+  var dim=new Date(y,mo+1,0).getDate();
   var pref=y+'-'+('0'+(mo+1)).slice(-2)+'-';
   var days=[], i, r, mx=0;
   for(i=0;i<dim;i++) days.push(0);
@@ -5480,6 +5521,7 @@ function phSpark(prod){
     yv=H-P-(H-2*P)*(days[i]/mx);
     pts.push(x.toFixed(1)+','+yv.toFixed(1));
   }
+  if(!today) return '<svg class="ph-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+P+','+(H-P)+' '+pts.join(' ')+' '+(W-P)+','+(H-P)+'" fill="rgba(37,186,196,.12)" stroke="none"></polyline><polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>';
   var tx=P+(W-2*P)*(dim>1?(today-1)/(dim-1):0);
   var ty=H-P-(H-2*P)*(days[today-1]/mx);
   return '<svg class="ph-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
@@ -5488,17 +5530,18 @@ function phSpark(prod){
     +'<circle cx="'+tx.toFixed(1)+'" cy="'+ty.toFixed(1)+'" r="3.2" fill="var(--gold)"></circle>'
     +'</svg>';
 }
-function phHero(m,mv,t,prod,dU,dV){
-  var fc=fcCompute();
+function phHero(m,mv,t,prod,dU,dV,ym){
+  var past=!!(ym&&ym!==ymNow());
+  var fc=past?null:fcCompute();
   var avg=m.length?fmtM(mv/m.length):'\u2014';
   var h='<div class="ph-hero">'
     +'<div class="ph-main">'
-      +'<div class="ph-lbl">Funded this month'+(dV||'')+'</div>'
+      +'<div class="ph-lbl">'+(past?'Funded in '+ymLabel(ym):'Funded this month')+(dV||'')+'</div>'
       +'<div class="ph-num">'+fmtM(mv)+'</div>'
       +'<div class="ph-minis">'
         +'<span class="ph-mini"><b>'+m.length+'</b> units'+(dU||'')+'</span>'
         +'<span class="ph-mini"><b>'+avg+'</b> avg loan</span>'
-        +'<span class="ph-mini"><b>'+fmtM(sumAmt(t))+'</b> today \u00B7 '+t.length+' loan'+(t.length===1?'':'s')+'</span>'
+        +(past?'':'<span class="ph-mini"><b>'+fmtM(sumAmt(t))+'</b> today \u00B7 '+t.length+' loan'+(t.length===1?'':'s')+'</span>')
       +'</div>'
     +'</div>';
   if(fc){
@@ -5511,7 +5554,8 @@ function phHero(m,mv,t,prod,dU,dV){
       +'<div class="ph-why">'+fcWhy(fc)+'</div>'
     +'</div>';
   }
-  h+=phSpark(prod)+'</div>';
+  if(past) h+=phRecap(m,ym);
+  h+=phSpark(prod,ym)+'</div>';
   return h;
 }
 function phWins(t){
@@ -5604,6 +5648,84 @@ function pdYtdBoard(){
   }
   return html+'</div>';
 }
+/* ============ SALES: MONTH PICKER + $1 MILLION CLUB ============
+   SALES.ym is the month Production and Leads show ('' = this month). Pipeline is a
+   live snapshot, so it ignores the picker. The $1 Million Club lists every loan
+   officer with $1M+ funded in the chosen month. */
+var SALES={ym:''};
+function ymNow(){ var n=new Date(); return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2); }
+function salesYm(){ return SALES.ym||ymNow(); }
+function salesIsCur(){ return salesYm()===ymNow(); }
+function ymLabel(ym,short){
+  var p=String(ym).split('-'), d=new Date(+p[0],(+p[1])-1,1);
+  return d.toLocaleString('en-US',{month:short?'short':'long',year:'numeric'});
+}
+function ymShift(ym,k){ var p=String(ym).split('-'), d=new Date(+p[0],(+p[1])-1+k,1); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
+function monthOf(rows,ym){ var pref=ym+'-'; return rows.filter(function(r){ return r.d&&r.d.indexOf(pref)===0; }); }
+function salesMonths(){
+  var e=HUB.eios||{}, seen={}, cur=ymNow();
+  seen[cur]=1;
+  [e.prod||[],e.leads||[]].forEach(function(rows){ rows.forEach(function(r){ if(r.d&&r.d.length>=7){ var ym=r.d.slice(0,7); if(ym<=cur) seen[ym]=1; } }); });
+  return Object.keys(seen).sort().reverse();
+}
+function salesPick(ym){ SALES.ym=(ym===ymNow())?'':(ym||''); salesRender(true); }
+function salesStep(k){
+  var L=salesMonths(), i=L.indexOf(salesYm()), j=i-k; /* list is newest first */
+  if(i<0||j<0||j>=L.length) return;
+  salesPick(L[j]);
+}
+function salesMonthBar(){
+  var L=salesMonths(), cur=salesYm(), i=L.indexOf(cur), now=ymNow(), h='';
+  L.forEach(function(ym){ h+='<option value="'+ym+'"'+(ym===cur?' selected':'')+'>'+ymLabel(ym)+(ym===now?' (this month)':'')+'</option>'; });
+  return '<div class="sm-bar">'
+    +'<button class="sm-arrow" onclick="salesStep(-1)" title="Previous month"'+(i>=L.length-1?' disabled':'')+'><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>'
+    +'<label class="sm-sel"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><select onchange="salesPick(this.value)" aria-label="Choose a month">'+h+'</select></label>'
+    +'<button class="sm-arrow" onclick="salesStep(1)" title="Next month"'+(i<=0?' disabled':'')+'><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>'
+    +(cur!==now?'<button class="sm-now" onclick="salesPick(\'\')">Back to this month</button><span class="sm-past">Looking back at '+ymLabel(cur)+'</span>':'')
+    +'</div>';
+}
+function mcMoney(v){ return '$'+(v/1e6).toFixed(2)+'M'; }
+function millionClub(rows,ym){
+  var by={}, i, r, cur=(ym===ymNow());
+  for(i=0;i<rows.length;i++){ r=rows[i]; var k=r.lo||'Unknown LO'; if(!by[k]) by[k]={n:0,v:0}; by[k].n++; by[k].v+=r.amt||0; }
+  var list=Object.keys(by).map(function(k){ return {lo:k,n:by[k].n,v:by[k].v}; }).filter(function(x){ return x.v>=1e6; });
+  list.sort(function(a,b){ return b.v-a.v; });
+  var tot=0; list.forEach(function(x){ tot+=x.v; });
+  var h='<div class="mc"><div class="mc-head"><div>'
+    +'<div class="mc-eyebrow">&#128142; $1 Million Club</div>'
+    +'<div class="mc-title">'+ymLabel(ym)+'</div>'
+    +'<div class="mc-sub">Loan officers who funded $1M or more '+(cur?'this month':'in '+ymLabel(ym))+'</div></div>'
+    +'<div class="mc-count"><b>'+list.length+'</b><span>member'+(list.length===1?'':'s')+'</span>'+(list.length?'<i>'+mcMoney(tot)+' combined</i>':'')+'</div></div>';
+  if(!list.length){
+    h+='<div class="mc-empty">'+(cur?'No one has crossed $1M yet this month. First one there opens the club.':'No one crossed $1M in '+ymLabel(ym)+'.')+'</div>';
+    return h+'</div>';
+  }
+  h+='<div class="mc-grid">';
+  list.forEach(function(x,j){
+    var lo=(typeof loFind==='function')?loFind(x.lo):null;
+    var av=(lo&&lo.photo)?'<img class="mc-av" src="'+escH(lo.photo)+'" alt="">'
+      :'<span class="mc-av ini">'+escH(x.lo.split(/\s+/).map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase())+'</span>';
+    h+='<div class="mc-card'+(j===0?' top':'')+'"><span class="mc-rank">'+(j+1)+'</span>'+av
+      +'<div class="mc-who"><div class="mc-name">'+escH(x.lo)+'</div><div class="mc-loans">'+x.n+' loan'+(x.n===1?'':'s')+'</div></div>'
+      +'<div class="mc-amt">'+mcMoney(x.v)+'</div></div>';
+  });
+  return h+'</div></div>';
+}
+/* past month recap, shown where the projection sits for the current month */
+function phRecap(m,ym){
+  if(!m.length) return '';
+  var by={}, days={}, i, r, top=null, best=null;
+  for(i=0;i<m.length;i++){ r=m[i];
+    if(!by[r.lo]) by[r.lo]={n:0,v:0}; by[r.lo].n++; by[r.lo].v+=r.amt;
+    if(!days[r.d]) days[r.d]=0; days[r.d]+=r.amt; }
+  Object.keys(by).forEach(function(k){ if(!top||by[k].v>top.v) top={lo:k,n:by[k].n,v:by[k].v}; });
+  Object.keys(days).forEach(function(k){ if(!best||days[k]>best.v) best={d:k,v:days[k]}; });
+  var bd=best?new Date(best.d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+  return '<div class="ph-proj"><div class="ph-lbl">&#128197; Month in review</div>'
+    +'<div class="ph-rec"><span>Top producer</span><b>'+escH(top.lo)+'</b><em>'+fmtM(top.v)+' · '+top.n+' loan'+(top.n===1?'':'s')+'</em></div>'
+    +(best?'<div class="ph-rec"><span>Biggest day</span><b>'+bd+'</b><em>'+fmtM(best.v)+'</em></div>':'')
+    +'</div>';
+}
 function salesRender(force){
   var e=HUB.eios||{};
   var chip=document.getElementById('salesChip');
@@ -5620,39 +5742,42 @@ function salesRender(force){
     var prod=e.prod||[];
     if(!prod.length) p.innerHTML=sdEmpty('production');
     else{
-      var m=mtdOf(prod), t=prod.filter(function(r){return r.d===todayISO();});
+      var ym=salesYm(), cur=salesIsCur();
+      var m=monthOf(prod,ym), t=cur?prod.filter(function(r){return r.d===todayISO();}):[];
       var mv=sumAmt(m);
-      /* pace vs last month, same number of days in */
-      var now=new Date(), dayN=now.getDate();
-      var pm=new Date(now.getFullYear(),now.getMonth()-1,1);
-      var pmPref=pm.getFullYear()+'-'+('0'+(pm.getMonth()+1)).slice(-2)+'-';
+      /* current month: pace vs last month, same number of days in. past month: full month vs the month before */
+      var now=new Date(), dayN=cur?now.getDate():31;
+      var pym=ymShift(ym,-1), pm=new Date(+pym.slice(0,4),+pym.slice(5,7)-1,1);
+      var pmPref=pym+'-';
       var lmVol=0,lmN=0,ri,rr;
       for(ri=0;ri<prod.length;ri++){ rr=prod[ri];
         if(rr.d&&rr.d.indexOf(pmPref)===0 && parseInt(rr.d.slice(-2),10)<=dayN){ lmVol+=rr.amt; lmN++; } }
       var pmName=pm.toLocaleString('en-US',{month:'short'});
-      function delta(cur,prev){
+      function delta(now_,prev){
         if(!prev) return '';
-        var pct=Math.round((cur-prev)/prev*100);
+        var pct=Math.round((now_-prev)/prev*100);
         var up=pct>=0;
-        return ' <span class="sd-delta '+(up?'up':'dn')+'">'+(up?'\u25B2':'\u25BC')+' '+Math.abs(pct)+'% vs '+pmName+' pace</span>';
+        return ' <span class="sd-delta '+(up?'up':'dn')+'">'+(up?'\u25B2':'\u25BC')+' '+Math.abs(pct)+'% vs '+pmName+(cur?' pace':'')+'</span>';
       }
       /* purchase vs refi split */
       var pu=0,rf=0,puV=0,rfV=0;
       for(ri=0;ri<m.length;ri++){ rr=m[ri];
         if((rr.purpose||'').toLowerCase().indexOf('refi')>=0){ rf++; rfV+=rr.amt; } else { pu++; puV+=rr.amt; } }
       var puPct=m.length?Math.round(pu/m.length*100):0;
-      var split = m.length ? '<div class="sd-split"><div class="sd-ct" style="margin-bottom:10px;">Purchase vs Refi \u2014 MTD</div>'
+      var split = m.length ? '<div class="sd-split"><div class="sd-ct" style="margin-bottom:10px;">Purchase vs Refi \u2014 '+(cur?'MTD':ymLabel(ym,1))+'</div>'
         +'<div class="sd-split-bar"><i class="pu" style="width:'+puPct+'%"></i><i class="rf" style="width:'+(100-puPct)+'%"></i></div>'
         +'<div class="sd-split-leg"><span><b class="pu-dot"></b>Purchase \u00B7 '+pu+' loans \u00B7 '+fmtM(puV)+'</span>'
         +'<span><b class="rf-dot"></b>Refi \u00B7 '+rf+' loans \u00B7 '+fmtM(rfV)+'</span></div></div>' : '';
-      p.innerHTML=phHero(m,mv,t,prod,delta(m.length,lmN),delta(mv,lmVol))
+      p.innerHTML=salesMonthBar()
+        +phHero(m,mv,t,prod,delta(m.length,lmN),delta(mv,lmVol),ym)
         +phWins(t)
-        +dayBars(prod,'Daily funded volume \u2014 this month')
+        +millionClub(m,ym)
+        +dayBars(prod,'Daily funded volume \u2014 '+(cur?'this month':ymLabel(ym)),ym)
         +split
-        +'<div class="sd-ct" style="margin:20px 0 10px;">Producer leaderboard \u2014 MTD</div>'
-        +(loBoard(m,fmtM)||'<div class="ed-empty">No funded loans this month yet.</div>')
+        +'<div class="sd-ct" style="margin:20px 0 10px;">Producer leaderboard \u2014 '+(cur?'MTD':ymLabel(ym))+'</div>'
+        +(loBoard(m,fmtM)||'<div class="ed-empty">No funded loans '+(cur?'this month yet':'in '+ymLabel(ym))+'.</div>')
         +pdYtdBoard()
-        +pdCoeBoard();
+        +(cur?pdCoeBoard():'');
     }
   }
   /* leads */
@@ -5661,20 +5786,21 @@ function salesRender(force){
     var leads=e.leads||[];
     if(!leads.length) l.innerHTML=sdEmpty('lead');
     else{
-      var lm=mtdOf(leads), lv=sumAmt(lm);
+      var lym=salesYm(), lcur=salesIsCur(), lml=lcur?'this month':ymLabel(lym);
+      var lm=monthOf(leads,lym), lv=sumAmt(lm);
       var nums={}, prod2=e.prod||[], i2;
       for(i2=0;i2<prod2.length;i2++){ if(prod2[i2].num) nums[prod2[i2].num]=1; }
       var conv=0; for(i2=0;i2<leads.length;i2++){ if(leads[i2].los&&nums[leads[i2].los]) conv++; }
       var convPct = leads.length? Math.round(conv/leads.length*100) : 0;
-      l.innerHTML='<div class="sd-kpis">'
-        +kpi('MTD New Leads',lm.length,'Created this month',1)
-        +kpi('MTD Lead Volume',fmtM(lv),'Requested amounts')
-        +kpi('Avg per Lead', lm.length?fmtM(lv/lm.length):'\u2014','Month to date')
+      l.innerHTML=salesMonthBar()+'<div class="sd-kpis">'
+        +kpi(lcur?'MTD New Leads':'New Leads',lm.length,'Created '+(lcur?'this month':'in '+lml),1)
+        +kpi(lcur?'MTD Lead Volume':'Lead Volume',fmtM(lv),'Requested amounts')
+        +kpi('Avg per Lead', lm.length?fmtM(lv/lm.length):'\u2014',lcur?'Month to date':ymLabel(lym))
         +kpi('Lead \u2192 Loan', convPct+'%', conv+' of '+leads.length+' YTD funded')
         +'</div>'
-        +dayBars(leads,'Daily new leads volume \u2014 this month')
-        +'<div class="sd-ct" style="margin:20px 0 10px;">Lead leaderboard \u2014 MTD</div>'
-        +(loBoard(lm,fmtM)||'<div class="ed-empty">No leads this month yet.</div>');
+        +dayBars(leads,'Daily new leads volume \u2014 '+lml,lym)
+        +'<div class="sd-ct" style="margin:20px 0 10px;">Lead leaderboard \u2014 '+(lcur?'MTD':ymLabel(lym))+'</div>'
+        +(loBoard(lm,fmtM)||'<div class="ed-empty">No leads '+(lcur?'this month yet':'in '+lml)+'.</div>');
     }
   }
   /* pipeline */
